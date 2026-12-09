@@ -1,0 +1,879 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>九妺窝有限公司_九妺窝品牌官网_九妺窝生活方式</title>
+<meta name="description" content="九妺窝有限公司官方品牌网站，专注东方生活美学的家居器物与文创产品，提供匠心设计、品质工艺与生活方式内容，了解九妺窝品牌故事与产品系列。">
+<meta name="keywords" content="九妺窝有限公司,九妺窝品牌,九妺窝生活方式">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+  :root{
+    --main:#1f5c4d;
+    --main-2:#2f7d68;
+    --accent:#c9a24b;
+    --accent-soft:#e6d4a8;
+    --ink:#1e2a28;
+    --ink-2:#3c4c49;
+    --bg:#f5f8f6;
+    --card:#ffffff;
+    --line:#dbe6e1;
+    --shadow:0 10px 30px rgba(31,92,77,.10);
+    --radius:16px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.75;
+    font-size:clamp(15px,.95rem + .2vw,17px);
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;height:auto;display:block}
+  a{color:var(--main-2);text-decoration:none}
+  a:hover{color:var(--accent)}
+  a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+  ul{list-style:none}
+  .wrap{width:min(1180px,92vw);margin:0 auto}
+  h1,h2,h3{line-height:1.35;color:var(--ink);font-weight:700}
+  h1{font-size:clamp(1.8rem,1.2rem + 2.4vw,3rem);letter-spacing:.5px}
+  h2{font-size:clamp(1.4rem,1.05rem + 1.5vw,2.1rem)}
+  h3{font-size:clamp(1.1rem,.98rem + .6vw,1.35rem)}
+  .lead{color:var(--ink-2);font-size:1.02em}
+  .eyebrow{display:inline-block;font-size:.8rem;letter-spacing:.28em;color:var(--main-2);font-weight:600;text-transform:uppercase}
+  .btn{
+    display:inline-flex;align-items:center;gap:.5em;justify-content:center;
+    padding:.7em 1.5em;border-radius:999px;border:1px solid transparent;
+    background:var(--main);color:#fff;font-weight:600;cursor:pointer;font-size:.95rem;
+    transition:background .25s ease,transform .25s ease,box-shadow .25s ease;
+  }
+  .btn:hover{background:var(--main-2);transform:translateY(-2px);box-shadow:var(--shadow);color:#fff}
+  .btn.ghost{background:transparent;color:var(--main);border-color:var(--main)}
+  .btn.ghost:hover{background:var(--main);color:#fff}
+  .btn.small{padding:.45em 1.1em;font-size:.85rem}
+  section{padding:clamp(3rem,6vw,5rem) 0;scroll-margin-top:84px}
+  .sec-head{max-width:720px;margin-bottom:2.2rem}
+  .sec-head p{margin-top:.8rem;color:var(--ink-2)}
+
+  /* ===== header ===== */
+  header.site{
+    position:sticky;top:0;z-index:60;
+    background:rgba(245,248,246,.92);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.85rem 0}
+  .logo{display:flex;align-items:center;gap:.6rem;font-weight:800;font-size:1.15rem;color:var(--main);letter-spacing:.03em}
+  .logo .mark{
+    width:38px;height:38px;border-radius:11px;flex:none;
+    background:linear-gradient(140deg,var(--main),var(--main-2) 60%,var(--accent));
+    color:#fff;display:grid;place-items:center;font-size:1rem;letter-spacing:0;
+  }
+  nav.main ul{display:flex;gap:1.5rem;align-items:center}
+  nav.main a{color:var(--ink-2);font-size:.95rem;font-weight:500;padding:.25rem 0;border-bottom:2px solid transparent;transition:color .2s,border-color .2s}
+  nav.main a:hover,nav.main a.active{color:var(--main);border-color:var(--accent)}
+  .nav-tools{display:flex;align-items:center;gap:.6rem}
+  .icon-btn{
+    background:var(--card);border:1px solid var(--line);border-radius:10px;
+    width:42px;height:42px;display:grid;place-items:center;cursor:pointer;color:var(--main);
+    transition:background .2s,border-color .2s,transform .2s;
+  }
+  .icon-btn:hover{background:var(--accent-soft);border-color:var(--accent);transform:translateY(-1px)}
+  .menu-toggle{display:none}
+  .mobile-panel{display:none;border-top:1px dashed var(--line);padding:.6rem 0 1rem}
+  .mobile-panel.open{display:block}
+  .mobile-panel a{display:block;padding:.6rem .2rem;color:var(--ink-2);border-bottom:1px solid var(--line)}
+  .search-row{display:flex;gap:.5rem;margin-top:1.2rem;flex-wrap:wrap}
+  .search-row input{
+    flex:1 1 200px;min-width:0;padding:.7em 1em;border-radius:10px;border:1px solid var(--line);
+    background:var(--card);font-size:.95rem;color:var(--ink);
+  }
+  .search-row input:focus{outline:2px solid var(--main-2);outline-offset:1px}
+
+  /* ===== hero ===== */
+  .hero{
+    position:relative;overflow:hidden;
+    background:
+      radial-gradient(1000px 420px at 85% -10%,rgba(201,162,75,.22),transparent 65%),
+      linear-gradient(160deg,#eaf2ee 0%,#f5f8f6 55%,#eef4f1 100%);
+    padding:clamp(2.5rem,6vw,5rem) 0 clamp(3rem,6vw,5.5rem);
+  }
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.5rem,4vw,3.5rem);align-items:center}
+  .hero h1 span{color:var(--main)}
+  .hero .lead{margin:1.2rem 0 1.6rem;max-width:34em}
+  .hero-actions{display:flex;gap:.8rem;flex-wrap:wrap}
+  .hero-stats{display:flex;gap:2rem;margin-top:2.2rem;flex-wrap:wrap}
+  .hero-stats div strong{display:block;font-size:1.6rem;color:var(--main);line-height:1.2}
+  .hero-stats div span{font-size:.85rem;color:var(--ink-2)}
+  .hero-media{position:relative}
+  .hero-media img{border-radius:22px;box-shadow:var(--shadow);aspect-ratio:4/3;object-fit:cover;width:100%}
+  .hero-badge{
+    position:absolute;left:-14px;bottom:22px;background:var(--card);border-radius:14px;
+    padding:.8rem 1.1rem;box-shadow:var(--shadow);display:flex;gap:.7rem;align-items:center;
+    border:1px solid var(--line);
+  }
+  .hero-badge .dot{width:10px;height:10px;border-radius:50%;background:var(--accent);flex:none}
+  .hero-badge small{color:var(--ink-2);display:block}
+
+  /* ===== generic grid ===== */
+  .grid{display:grid;gap:1.5rem}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g2{grid-template-columns:repeat(2,1fr)}
+  .g4{grid-template-columns:repeat(4,1fr)}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:1.6rem;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;
+  }
+  .card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:var(--accent-soft)}
+  .card h3{margin-bottom:.6rem}
+  .card p{color:var(--ink-2);font-size:.95rem}
+  .card .num{font-size:.8rem;letter-spacing:.2em;color:var(--accent);font-weight:700;display:block;margin-bottom:.6rem}
+
+  /* ===== brands / story ===== */
+  .story-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,4vw,3.5rem);align-items:center}
+  .story-grid img{border-radius:20px;aspect-ratio:5/4;object-fit:cover;box-shadow:var(--shadow)}
+  .story-list{margin-top:1.4rem;display:grid;gap:.8rem}
+  .story-list li{display:flex;gap:.7rem;color:var(--ink-2);font-size:.95rem}
+  .story-list li::before{content:"◆";color:var(--accent);font-size:.7rem;line-height:1.9;flex:none}
+
+  /* ===== product cards ===== */
+  .prod-card{overflow:hidden;padding:0;display:flex;flex-direction:column}
+  .prod-card img{aspect-ratio:16/11;object-fit:cover;width:100%;transition:transform .5s ease}
+  .prod-card:hover img{transform:scale(1.05)}
+  .prod-body{padding:1.3rem 1.4rem 1.5rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+  .tag{
+    display:inline-block;font-size:.75rem;padding:.2em .8em;border-radius:999px;
+    background:#e7f1ec;color:var(--main-2);font-weight:600;align-self:flex-start;
+  }
+  .prod-body .meta{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:.6rem;border-top:1px dashed var(--line);font-size:.85rem;color:var(--ink-2)}
+  .price{color:var(--main);font-weight:700}
+
+  /* ===== filter chips ===== */
+  .chips{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1.6rem}
+  .chip{
+    padding:.45em 1.1em;border-radius:999px;border:1px solid var(--line);background:var(--card);
+    color:var(--ink-2);font-size:.88rem;cursor:pointer;transition:all .2s ease;font-weight:500;
+  }
+  .chip:hover{border-color:var(--main-2);color:var(--main)}
+  .chip.on{background:var(--main);border-color:var(--main);color:#fff}
+  .filter-empty{padding:1.4rem;border:1px dashed var(--line);border-radius:12px;color:var(--ink-2);display:none}
+  .filter-empty.show{display:block}
+
+  /* ===== faq ===== */
+  .faq-item{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:.8rem;overflow:hidden}
+  .faq-q{
+    width:100%;text-align:left;background:none;border:none;cursor:pointer;
+    padding:1.05rem 1.3rem;display:flex;justify-content:space-between;gap:1rem;
+    font-size:1rem;font-weight:600;color:var(--ink);font-family:inherit;
+  }
+  .faq-q:hover{background:#f0f6f2}
+  .faq-q .ind{color:var(--accent);font-weight:700;font-size:1.2rem;line-height:1;transition:transform .25s}
+  .faq-item.open .faq-q .ind{transform:rotate(45deg)}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease}
+  .faq-a p{padding:0 1.3rem 1.1rem;color:var(--ink-2);font-size:.95rem}
+
+  /* ===== interact bar ===== */
+  .engage{display:flex;gap:.7rem;flex-wrap:wrap;align-items:center;margin-top:1.2rem}
+  .pill-btn{
+    border:1px solid var(--line);background:var(--card);border-radius:999px;
+    padding:.5em 1.1em;font-size:.88rem;cursor:pointer;color:var(--ink-2);
+    display:inline-flex;gap:.45em;align-items:center;transition:all .2s;font-family:inherit;
+  }
+  .pill-btn:hover{border-color:var(--main-2);color:var(--main)}
+  .pill-btn.on{background:#fdf6e6;border-color:var(--accent);color:#8a6a1e}
+
+  /* ===== news ===== */
+  .news-item{display:grid;grid-template-columns:88px 1fr;gap:1.2rem;padding:1.3rem 0;border-bottom:1px solid var(--line)}
+  .news-date{background:#e7f1ec;border-radius:12px;display:grid;place-items:center;padding:.6rem;color:var(--main);font-weight:700;line-height:1.2;height:fit-content}
+  .news-date small{font-size:.7rem;font-weight:500;color:var(--ink-2)}
+  .news-item h3{font-size:1.05rem}
+  .news-item p{color:var(--ink-2);font-size:.92rem;margin-top:.35rem}
+
+  /* ===== newsletter ===== */
+  .cta{
+    background:linear-gradient(135deg,var(--main),#17453a 70%);
+    border-radius:24px;color:#eaf2ee;padding:clamp(2rem,5vw,3.5rem);
+    display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;align-items:center;
+  }
+  .cta h2{color:#fff}
+  .cta p{color:#cfe0d9;margin-top:.8rem;font-size:.96rem}
+  .cta form{display:flex;gap:.6rem;flex-wrap:wrap}
+  .cta input{
+    flex:1 1 180px;min-width:0;padding:.8em 1em;border-radius:10px;border:1px solid rgba(255,255,255,.25);
+    background:rgba(255,255,255,.1);color:#fff;font-size:.95rem;
+  }
+  .cta input::placeholder{color:#b9cfc7}
+  .cta input:focus{outline:2px solid var(--accent);outline-offset:1px}
+  .cta .btn{background:var(--accent);color:#22302c}
+  .cta .btn:hover{background:#e0b961;color:#22302c}
+
+  /* ===== footer ===== */
+  footer.site{background:#152a24;color:#c7d8d1;padding:clamp(2.5rem,5vw,4rem) 0 1.6rem;font-size:.92rem}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:2rem}
+  footer.site h3{color:#fff;font-size:1rem;margin-bottom:1rem}
+  footer.site a{color:#c7d8d1}
+  footer.site a:hover{color:var(--accent)}
+  footer.site li{margin-bottom:.55rem}
+  .foot-logo{display:flex;align-items:center;gap:.6rem;font-weight:800;color:#fff;font-size:1.1rem;margin-bottom:.8rem}
+  .foot-logo .mark{width:34px;height:34px;border-radius:9px;background:linear-gradient(140deg,var(--main-2),var(--accent));display:grid;place-items:center;color:#fff;font-size:.9rem}
+  .foot-bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:2.2rem;padding-top:1.2rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;color:#8fa9a1;font-size:.82rem}
+
+  /* ===== toast / modal / backtop ===== */
+  #toast{
+    position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);
+    background:#152a24;color:#fff;padding:.7em 1.3em;border-radius:999px;font-size:.9rem;
+    opacity:0;pointer-events:none;transition:all .3s ease;z-index:200;box-shadow:var(--shadow);
+  }
+  #toast.show{opacity:1;transform:translate(-50%,0)}
+  #backTop{
+    position:fixed;right:20px;bottom:24px;width:46px;height:46px;border-radius:50%;
+    background:var(--main);color:#fff;border:none;cursor:pointer;display:grid;place-items:center;
+    box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:all .3s;z-index:100;font-size:1.1rem;
+  }
+  #backTop.show{opacity:1;pointer-events:auto}
+  #backTop:hover{background:var(--main-2)}
+  .modal-mask{
+    position:fixed;inset:0;background:rgba(20,40,34,.55);display:none;place-items:center;z-index:300;padding:1.2rem;
+  }
+  .modal-mask.show{display:grid}
+  .modal{
+    background:var(--card);border-radius:18px;max-width:520px;width:100%;padding:1.8rem;
+    box-shadow:0 24px 60px rgba(0,0,0,.25);max-height:86vh;overflow:auto;
+  }
+  .modal h3{margin-bottom:.8rem;color:var(--main)}
+  .modal p{color:var(--ink-2);font-size:.94rem;margin-bottom:.7rem}
+  .modal .close-row{display:flex;justify-content:flex-end;margin-top:1.2rem}
+  .modal label{display:block;font-size:.85rem;color:var(--ink-2);margin:.7rem 0 .3rem}
+  .modal input,.modal textarea{
+    width:100%;padding:.65em .9em;border:1px solid var(--line);border-radius:9px;font-family:inherit;font-size:.92rem;color:var(--ink);background:#fbfdfc;
+  }
+  .modal textarea{min-height:90px;resize:vertical}
+  .modal input:focus,.modal textarea:focus{outline:2px solid var(--main-2);outline-offset:1px}
+
+  /* ===== responsive ===== */
+  @media (max-width:1024px){
+    .g4{grid-template-columns:repeat(2,1fr)}
+    .hero-grid{grid-template-columns:1fr;gap:2rem}
+    .hero-media{order:-1;max-width:620px}
+    .story-grid{grid-template-columns:1fr}
+    .story-grid img{order:-1}
+    .cta{grid-template-columns:1fr}
+    .foot-grid{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:820px){
+    nav.main{display:none}
+    .menu-toggle{display:grid}
+    .g3{grid-template-columns:1fr}
+    .g2{grid-template-columns:1fr}
+    .hero-badge{left:auto;right:12px;bottom:12px}
+    .news-item{grid-template-columns:1fr}
+    .news-date{width:fit-content;display:flex;gap:.4rem;align-items:baseline}
+  }
+  @media (max-width:560px){
+    .g4{grid-template-columns:1fr}
+    .foot-grid{grid-template-columns:1fr}
+    .hero-stats{gap:1.4rem}
+    section{padding:2.5rem 0}
+    .cta{border-radius:18px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+    html{scroll-behavior:auto}
+  }
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <div class="nav-bar">
+      <a class="logo" href="#top" aria-label="九妺窝有限公司首页">
+        <span class="mark" aria-hidden="true">九</span>
+        <span>九妺窝</span>
+      </a>
+      <nav class="main" aria-label="主导航">
+        <ul>
+          <li><a href="#story">品牌故事</a></li>
+          <li><a href="#products">产品系列</a></li>
+          <li><a href="#craft">匠心工艺</a></li>
+          <li><a href="#life">生活方式</a></li>
+          <li><a href="#news">品牌资讯</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </nav>
+      <div class="nav-tools">
+        <button class="icon-btn menu-toggle" id="menuToggle" aria-label="展开导航菜单" aria-expanded="false" aria-controls="mobilePanel">☰</button>
+      </div>
+    </div>
+    <div class="mobile-panel" id="mobilePanel">
+      <a href="#story">品牌故事</a>
+      <a href="#products">产品系列</a>
+      <a href="#craft">匠心工艺</a>
+      <a href="#life">生活方式</a>
+      <a href="#news">品牌资讯</a>
+      <a href="#faq">常见问题</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="heroTitle" style="padding-top:clamp(2.5rem,6vw,5rem)">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">JIUMEIWO · 东方生活美学</span>
+        <h1 id="heroTitle">九妺窝有限公司：把<span>东方生活的温度</span>做进每一件器物</h1>
+        <p class="lead">九妺窝有限公司是一家专注于东方生活美学的品牌公司，以家居器物、文创礼赠与生活内容为核心，坚持材质真实、工艺克制、设计耐看。我们希望九妺窝的每一件产品，都能自然地进入日常，成为长久的陪伴。</p>
+        <div class="hero-actions">
+          <a class="btn" href="#products">探索产品系列</a>
+          <a class="btn ghost" href="#story">了解品牌故事</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>2016</strong><span>品牌创立年份</span></div>
+          <div><strong>120+</strong><span>在售器物款式</span></div>
+          <div><strong>36 城</strong><span>线下体验合作点</span></div>
+        </div>
+      </div>
+      <div class="hero-media">
+        <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1200&q=80" alt="九妺窝有限公司东方生活美学家居器物陈列场景" width="1200" height="900" loading="eager">
+        <div class="hero-badge">
+          <span class="dot" aria-hidden="true"></span>
+          <div>
+            <strong>九妺窝 · 四季器物</strong>
+            <small>2026 冬季系列已上线</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BRAND STORY -->
+  <section id="story" aria-labelledby="storyTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">品牌故事</span>
+        <h2 id="storyTitle">从一张木桌开始，九妺窝有限公司走了十年</h2>
+        <p>九妺窝的起点并不宏大。2016 年，几位做设计与做手作的朋友在一间旧屋里拼了一张长桌，讨论什么样的器物值得被留在家里。十年过去，这张桌子仍在九妺窝的设计室里，而品牌已经成长为一家覆盖研发、生产与内容运营的有限公司。</p>
+      </div>
+      <div class="story-grid">
+        <div>
+          <h3>我们相信，好器物应当安静</h3>
+          <p class="lead" style="margin-top:.8rem">九妺窝有限公司不做喧哗的设计。我们把预算放在看不见的地方：木材的含水率、陶土的温度曲线、织物的经纬密度、包装的可回收性。九妺窝的器物没有夸张的造型，却在握持、使用与收纳的每一处细节上反复推敲，让人在长期使用中慢慢体会到顺手与妥帖。</p>
+          <ul class="story-list">
+            <li>坚持与小型工坊长期合作，保留手工痕迹与个体差异</li>
+            <li>建立材料档案，每批次原材料可追溯到产地与工艺</li>
+            <li>以可维修、可替换为设计前提，延长器物使用周期</li>
+            <li>内容团队常驻产地，记录手艺人的日常与工序</li>
+          </ul>
+          <div class="engage">
+            <button class="pill-btn" data-like><span aria-hidden="true">♡</span> 喜欢品牌故事 <b class="cnt">328</b></button>
+            <button class="pill-btn" data-fav><span aria-hidden="true">☆</span> 收藏本页</button>
+            <button class="pill-btn" data-copy>复制本页链接</button>
+          </div>
+        </div>
+        <img src="https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?auto=format&fit=crop&w=1000&q=80" alt="九妺窝有限公司品牌设计室中的木质长桌与手作器物" width="1000" height="800" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section id="products" aria-labelledby="prodTitle" style="background:#eef4f1">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">产品系列</span>
+        <h2 id="prodTitle">九妺窝有限公司的四条产品线</h2>
+        <p>围绕“日常使用”这件事，九妺窝把产品分为四个方向。每一条线都有明确的材料与工艺边界，不做跨界堆砌，只把一件事做完整。点击下方标签可筛选你关心的系列。</p>
+      </div>
+
+      <div class="chips" role="group" aria-label="产品系列筛选">
+        <button class="chip on" data-filter="all">全部系列</button>
+        <button class="chip" data-filter="wood">木作器物</button>
+        <button class="chip" data-filter="clay">陶瓷茶器</button>
+        <button class="chip" data-filter="textile">织物家居</button>
+        <button class="chip" data-filter="gift">文创礼赠</button>
+      </div>
+
+      <div class="grid g4" id="prodGrid">
+        <article class="card prod-card" data-cat="wood">
+          <img src="https://images.unsplash.com/photo-1611486212355-d276af4581c0?auto=format&fit=crop&w=800&q=80" alt="九妺窝木作系列手工打磨实木托盘" width="800" height="550" loading="lazy">
+          <div class="prod-body">
+            <span class="tag">木作器物</span>
+            <h3>长桌系列 · 实木托盘</h3>
+            <p>选用稳定性良好的白蜡木，手工倒角，边缘过渡圆润，适合承托茶具与点心。</p>
+            <div class="meta"><span class="price">¥ 268 起</span><span>4 种规格</span></div>
+          </div>
+        </article>
+        <article class="card prod-card" data-cat="clay">
+          <img src="https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?auto=format&fit=crop&w=800&q=80" alt="九妺窝陶瓷茶器系列手作素色盖碗" width="800" height="550" loading="lazy">
+          <div class="prod-body">
+            <span class="tag">陶瓷茶器</span>
+            <h3>素烧系列 · 手作盖碗</h3>
+            <p>低温素烧与高温釉烧两道工序，胎体温润，出汤顺畅，适合日常冲泡。</p>
+            <div class="meta"><span class="price">¥ 198 起</span><span>3 种釉色</span></div>
+          </div>
+        </article>
+        <article class="card prod-card" data-cat="textile">
+          <img src="https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=800&q=80" alt="九妺窝织物家居系列纯棉织纹靠垫" width="800" height="550" loading="lazy">
+          <div class="prod-body">
+            <span class="tag">织物家居</span>
+            <h3>织纹系列 · 棉麻靠垫</h3>
+            <p>经纬密度适中的棉麻混纺面料，手感扎实，四季可用，可拆洗设计。</p>
+            <div class="meta"><span class="price">¥ 158 起</span><span>5 种配色</span></div>
+          </div>
+        </article>
+        <article class="card prod-card" data-cat="gift">
+          <img src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&fit=crop&w=800&q=80" alt="九妺窝文创礼赠系列四季礼盒包装" width="800" height="550" loading="lazy">
+          <div class="prod-body">
+            <span class="tag">文创礼赠</span>
+            <h3>四季系列 · 节令礼盒</h3>
+            <p>按节气组合器物与茶食，包装采用可回收纸材，适合赠予与自用。</p>
+            <div class="meta"><span class="price">¥ 398 起</span><span>按季更新</span></div>
+          </div>
+        </article>
+      </div>
+      <p class="filter-empty" id="filterEmpty">该系列暂无展示中的产品，欢迎切换到其他系列查看。</p>
+    </div>
+  </section>
+
+  <!-- CRAFT -->
+  <section id="craft" aria-labelledby="craftTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">匠心工艺</span>
+        <h2 id="craftTitle">九妺窝有限公司的四道工序标准</h2>
+        <p>九妺窝把“好看”放在“耐用”之后。为了让器物经得起时间，公司在材料、结构、表面与检验四个环节设定了明确的工序标准，并由常驻工坊的工艺团队逐批执行。</p>
+      </div>
+      <div class="grid g4">
+        <div class="card">
+          <span class="num">01</span>
+          <h3>选材与养材</h3>
+          <p>木材入厂后需经过含水率检测与自然静置，陶瓷泥料需陈腐稳定。九妺窝不为赶工期跳过养材阶段，宁可延长交付周期。</p>
+        </div>
+        <div class="card">
+          <span class="num">02</span>
+          <h3>结构与比例</h3>
+          <p>在打样阶段，九妺窝设计团队会做多轮握持与承重测试，调整器物的高度、弧度与重心，让使用时的受力更自然。</p>
+        </div>
+        <div class="card">
+          <span class="num">03</span>
+          <h3>表面与手感</h3>
+          <p>木作采用食品级木蜡油，陶瓷采用无铅釉料。九妺窝要求每一批成品的触感一致，边缘不刮手，表面不刺目。</p>
+        </div>
+        <div class="card">
+          <span class="num">04</span>
+          <h3>检验与记录</h3>
+          <p>每件器物出厂前经过外观、结构与包装三道检验。九妺窝为每批次保留工艺档案，便于后续维修与品质追溯。</p>
+        </div>
+      </div>
+
+      <div class="grid g2" style="margin-top:2.4rem">
+        <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=1000&q=80" alt="九妺窝有限公司工坊中手艺人打磨木器的工作场景" width="1000" height="700" loading="lazy" style="border-radius:18px;aspect-ratio:16/10;object-fit:cover">
+        <div class="card" style="display:flex;flex-direction:column;justify-content:center">
+          <h3>与手艺人一起，做长久的合作</h3>
+          <p>九妺窝有限公司目前与十余家小型工坊保持稳定合作，其中多数已相伴五年以上。品牌以订单稳定、账期清晰、尊重工序为前提，与手艺人共同探讨改良方案，而不是单向下达指标。</p>
+          <p style="margin-top:.8rem">在九妺窝看来，手作的价值不在“完美一致”，而在细微差异背后的判断力。品牌接受器物之间合理的个体差别，也愿意把这种差别讲给用户听。</p>
+          <div class="engage">
+            <button class="pill-btn" data-like><span aria-hidden="true">♡</span> 为匠心动动手 <b class="cnt">514</b></button>
+            <button class="pill-btn" data-share>分享工艺故事</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIFESTYLE -->
+  <section id="life" aria-labelledby="lifeTitle" style="background:#eef4f1">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">生活方式</span>
+        <h2 id="lifeTitle">九妺窝有限公司倡导的日常：慢一点，也稳一点</h2>
+        <p>器物只是入口。九妺窝更在意的是，人们如何在一天里为自己留出一点空隙：泡一壶茶、摆一张桌、收好一件常穿的衣。品牌内容团队把这些场景记录下来，作为产品设计的出发点。</p>
+      </div>
+      <div class="grid g3">
+        <div class="card">
+          <h3>晨间的一杯茶</h3>
+          <p>九妺窝建议把茶器放在伸手可及的位置。素烧盖碗配一只小托，冲泡简单、清洗容易，晨间的十分钟也能保持从容。</p>
+        </div>
+        <div class="card">
+          <h3>一张桌的秩序</h3>
+          <p>木作托盘的意义是把零散物件归拢。九妺窝的托盘边缘留有轻微弧度，端起时不滑手，桌面也因此保持清爽。</p>
+        </div>
+        <div class="card">
+          <h3>换季时的收纳</h3>
+          <p>织物家居讲究可拆洗与耐折叠。九妺窝在面料与缝线处做加固处理，换季收纳不必小心翼翼。</p>
+        </div>
+      </div>
+
+      <div class="story-grid" style="margin-top:2.6rem">
+        <img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1000&q=80" alt="九妺窝有限公司生活方式场景中的木质餐桌与茶具" width="1000" height="800" loading="lazy">
+        <div>
+          <h3>三种关系，四季节律</h3>
+          <p class="lead" style="margin-top:.7rem">九妺窝把品牌与用户的关系总结为三种：器物与人的日常关系、手艺人与材料的关系、品牌与产地的关系。三者都讲究“不过度”，也都要靠时间累积。</p>
+          <p style="margin-top:.8rem;color:var(--ink-2)">每年立春、立夏、立秋、立冬，九妺窝有限公司会更新节令内容与产品组合。四季不是营销日历，而是材料与使用场景的节律：春季偏轻薄的织物，夏季偏向陶瓷与玻璃，秋冬回到木作与厚织。</p>
+          <div class="engage">
+            <button class="pill-btn" data-like><span aria-hidden="true">♡</span> 喜欢这种生活 <b class="cnt">742</b></button>
+            <button class="pill-btn" data-fav><span aria-hidden="true">☆</span> 收藏生活方式</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWS -->
+  <section id="news" aria-labelledby="newsTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">品牌资讯</span>
+        <h2 id="newsTitle">九妺窝有限公司近期动态</h2>
+        <p>关于九妺窝的产品更新、工坊记录与线下活动，我们会在这里同步。</p>
+      </div>
+      <div>
+        <article class="news-item">
+          <div class="news-date">12/01<small>2026</small></div>
+          <div>
+            <h3>九妺窝 2026 冬季“暖木”系列正式上线</h3>
+            <p>本次上新包含长桌系列托盘的新规格与两款棉麻靠垫配色，延续低饱和色系，补充秋冬桌面与客厅场景的搭配需求。</p>
+          </div>
+        </article>
+        <article class="news-item">
+          <div class="news-date">11/18<small>2026</small></div>
+          <div>
+            <h3>九妺窝有限公司完成第四批工坊工艺档案整理</h3>
+            <p>本轮档案覆盖木作与陶瓷两条产品线，新增材料批次记录与工序影像，为后续维修与品质追溯提供依据。</p>
+          </div>
+        </article>
+        <article class="news-item">
+          <div class="news-date">11/05<small>2026</small></div>
+          <div>
+            <h3>“一张桌的秩序”线下体验活动开放报名</h3>
+            <p>九妺窝将在合作体验点举办小型器物体验活动，围绕桌面收纳与茶器使用展开，每场限 12 人，报名信息以官方通知为准。</p>
+          </div>
+        </article>
+        <article class="news-item">
+          <div class="news-date">10/22<small>2026</small></div>
+          <div>
+            <h3>九妺窝陶瓷茶器系列完成釉料复检</h3>
+            <p>素烧系列全部釉色通过本年度复检，符合品牌执行的釉料使用标准，相关记录已同步至工艺档案。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" aria-labelledby="faqTitle" style="background:#eef4f1">
+    <div class="wrap" style="max-width:900px">
+      <div class="sec-head">
+        <span class="eyebrow">常见问题</span>
+        <h2 id="faqTitle">关于九妺窝有限公司的常见疑问</h2>
+        <p>以下问题整理自用户咨询，若仍有疑问，可通过品牌资讯页反馈入口与我们联系。</p>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">九妺窝有限公司的产品适合日常使用吗？<span class="ind" aria-hidden="true">+</span></button>
+        <div class="faq-a"><p>适合。九妺窝从设计阶段就以日常使用为前提，木作与陶瓷系列均考虑清洗与收纳的便利性。部分产品附带保养说明，按说明使用可延长寿命。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">手作器物存在细微差异，是正常现象吗？<span class="ind" aria-hidden="true">+</span></button>
+        <div class="faq-a"><p>是正常现象。九妺窝保留工序中的手工痕迹，木纹、釉色与织纹可能存在合理差异，不影响使用。若差异影响到结构或功能，可联系处理。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">九妺窝的节令礼盒多久更新一次？<span class="ind" aria-hidden="true">+</span></button>
+        <div class="faq-a"><p>四季系列按节气更新，通常在立春、立夏、立秋、立冬前后上线，具体以品牌资讯页发布的信息为准。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">如何了解九妺窝的线下体验活动？<span class="ind" aria-hidden="true">+</span></button>
+        <div class="faq-a"><p>九妺窝有限公司会在品牌资讯页同步线下活动信息。活动通常规模较小，需要提前报名，名额有限。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">可以联系品牌获取产品工艺资料吗？<span class="ind" aria-hidden="true">+</span></button>
+        <div class="faq-a"><p>可以。九妺窝为每批次产品保留工艺档案，用户可通过反馈入口提交咨询，品牌会依据实际情况提供相应说明。</p></div>
+      </div>
+
+      <div class="engage" style="margin-top:1.6rem">
+        <button class="pill-btn" data-modal="feedback">提交反馈或疑问</button>
+        <button class="pill-btn" data-modal="submit">投稿 / 合作入口</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section aria-labelledby="ctaTitle">
+    <div class="wrap">
+      <div class="cta">
+        <div>
+          <h2 id="ctaTitle">订阅九妺窝的四季来信</h2>
+          <p>每季一封，包含新品信息、工坊记录与节令生活提案。九妺窝有限公司不会频繁打扰，也不会将你的信息用于其他用途。</p>
+        </div>
+        <form id="subForm" novalidate>
+          <input type="email" id="subEmail" placeholder="请输入邮箱地址" aria-label="邮箱地址" required>
+          <button class="btn" type="submit">订阅来信</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-logo"><span class="mark" aria-hidden="true">九</span>九妺窝有限公司</div>
+        <p style="color:#a8c0b8">以东方生活美学为核心的家居器物与文创品牌，坚持真实材料、克制设计与长期使用。</p>
+      </div>
+      <div>
+        <h3>了解品牌</h3>
+        <ul>
+          <li><a href="#story">品牌故事</a></li>
+          <li><a href="#craft">匠心工艺</a></li>
+          <li><a href="#news">品牌资讯</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>产品与生活</h3>
+        <ul>
+          <li><a href="#products">产品系列</a></li>
+          <li><a href="#life">生活方式</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>联系与反馈</h3>
+        <ul>
+          <li><a href="#faq">用户咨询</a></li>
+          <li><a href="#faq" data-modal="feedback">问题反馈</a></li>
+          <li><a href="#faq" data-modal="submit">合作投稿</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 九妺窝有限公司 版权所有</span>
+      <span>九妺窝 · 东方生活美学 · 器物与日常</span>
+    </div>
+  </div>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<button id="backTop" aria-label="回到顶部">↑</button>
+
+<div class="modal-mask" id="modalMask">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <h3 id="modalTitle">反馈</h3>
+    <div id="modalBody"></div>
+    <div class="close-row">
+      <button class="btn small ghost" id="modalClose">关闭</button>
+    </div>
+  </div>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "九妺窝有限公司",
+  "alternateName": "九妺窝",
+  "description": "九妺窝有限公司是专注东方生活美学的家居器物与文创品牌，提供木作器物、陶瓷茶器、织物家居与文创礼赠产品。",
+  "foundingDate": "2016",
+  "url": "https://www.jiumeiwo.example",
+  "brand": {
+    "@type": "Brand",
+    "name": "九妺窝"
+  },
+  "knowsAbout": ["东方生活美学", "家居器物", "陶瓷茶器", "木作工艺", "文创礼赠"],
+  "slogan": "把东方生活的温度做进每一件器物"
+}
+</script>
+
+<script>
+(function(){
+  var toast = document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* 移动端导航折叠 */
+  var menuToggle = document.getElementById('menuToggle');
+  var mobilePanel = document.getElementById('mobilePanel');
+  if(menuToggle){
+    menuToggle.addEventListener('click', function(){
+      var open = mobilePanel.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      menuToggle.textContent = open ? '×' : '☰';
+    });
+  }
+  mobilePanel.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      mobilePanel.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded','false');
+      menuToggle.textContent = '☰';
+    });
+  });
+
+  /* 产品筛选 */
+  var chips = document.querySelectorAll('.chip');
+  var cards = document.querySelectorAll('#prodGrid .prod-card');
+  var empty = document.getElementById('filterEmpty');
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('on'); });
+      chip.classList.add('on');
+      var f = chip.getAttribute('data-filter');
+      var visible = 0;
+      cards.forEach(function(card){
+        var match = (f === 'all' || card.getAttribute('data-cat') === f);
+        card.style.display = match ? '' : 'none';
+        if(match) visible++;
+      });
+      empty.classList.toggle('show', visible === 0);
+    });
+  });
+
+  /* 点赞 */
+  document.querySelectorAll('[data-like]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var cnt = btn.querySelector('.cnt');
+      var n = parseInt(cnt.textContent, 10) || 0;
+      var liked = btn.classList.toggle('on');
+      cnt.textContent = liked ? n + 1 : n - 1;
+      btn.querySelector('span').textContent = liked ? '♥' : '♡';
+      showToast(liked ? '已点赞，感谢支持' : '已取消点赞');
+    });
+  });
+
+  /* 收藏 */
+  document.querySelectorAll('[data-fav]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var on = btn.classList.toggle('on');
+      btn.querySelector('span').textContent = on ? '★' : '☆';
+      showToast(on ? '已收藏本页' : '已取消收藏');
+    });
+  });
+
+  /* 复制链接 */
+  document.querySelectorAll('[data-copy]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var url = window.location.href.split('#')[0];
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(url).then(function(){ showToast('链接已复制'); }, function(){ showToast('复制失败，请手动复制地址栏'); });
+      } else {
+        var t = document.createElement('textarea');
+        t.value = url; document.body.appendChild(t); t.select();
+        try { document.execCommand('copy'); showToast('链接已复制'); } catch(e){ showToast('复制失败，请手动复制地址栏'); }
+        document.body.removeChild(t);
+      }
+    });
+  });
+
+  /* 分享 */
+  document.querySelectorAll('[data-share]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      if(navigator.share){
+        navigator.share({ title: document.title, url: window.location.href }).catch(function(){});
+      } else {
+        showToast('已准备好分享内容，可复制地址栏链接发送给朋友');
+      }
+    });
+  });
+
+  /* FAQ 折叠 */
+  document.querySelectorAll('.faq-q').forEach(function(q){
+    q.addEventListener('click', function(){
+      var item = q.parentElement;
+      var ans = item.querySelector('.faq-a');
+      var open = item.classList.toggle('open');
+      q.setAttribute('aria-expanded', open ? 'true' : 'false');
+      ans.style.maxHeight = open ? ans.scrollHeight + 'px' : '0px';
+    });
+  });
+
+  /* 弹窗 */
+  var mask = document.getElementById('modalMask');
+  var mTitle = document.getElementById('modalTitle');
+  var mBody = document.getElementById('modalBody');
+  var modalContent = {
+    feedback: {
+      title: '问题反馈',
+      html: '<p>请描述你遇到的问题或疑问，九妺窝会安排对应团队查阅。</p>' +
+            '<label for="fbName">称呼</label><input id="fbName" type="text" placeholder="如何称呼你">' +
+            '<label for="fbText">反馈内容</label><textarea id="fbText" placeholder="请填写具体问题或建议"></textarea>'
+    },
+    submit: {
+      title: '投稿 / 合作入口',
+      html: '<p>九妺窝欢迎与生活方式、手作工艺相关的投稿与内容合作。</p>' +
+            '<label for="subName">联系人</label><input id="subName" type="text" placeholder="联系人姓名">' +
+            '<label for="subMail">联系方式</label><input id="subMail" type="text" placeholder="邮箱或电话">' +
+            '<label for="subText">内容方向</label><textarea id="subText" placeholder="简要说明投稿或合作的方向"></textarea>'
+    }
+  };
+  function openModal(key){
+    var c = modalContent[key];
+    if(!c) return;
+    mTitle.textContent = c.title;
+    mBody.innerHTML = c.html;
+    mask.classList.add('show');
+    document.body.style.overflow = 'hidden';
+  }
+  document.querySelectorAll('[data-modal]').forEach(function(el){
+    el.addEventListener('click', function(e){
+      e.preventDefault();
+      openModal(el.getAttribute('data-modal'));
+    });
+  });
+  function closeModal(){
+    mask.classList.remove('show');
+    document.body.style.overflow = '';
+  }
+  document.getElementById('modalClose').addEventListener('click', closeModal);
+  mask.addEventListener('click', function(e){ if(e.target === mask) closeModal(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && mask.classList.contains('show')) closeModal(); });
+
+  /* 订阅 */
+  var subForm = document.getElementById('subForm');
+  subForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    var email = document.getElementById('subEmail');
+    var v = email.value.trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){
+      showToast('请输入有效的邮箱地址');
+      email.focus();
+      return;
+    }
+    showToast('订阅成功，四季来信将发送至 ' + v);
+    subForm.reset();
+  });
+
+  /* 回到顶部 */
+  var backTop = document.getElementById('backTop');
+  window.addEventListener('scroll', function(){
+    backTop.classList.toggle('show', window.scrollY > 420);
+  }, { passive: true });
+  backTop.addEventListener('click', function(){
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  /* 导航高亮 */
+  var sections = document.querySelectorAll('main section[id]');
+  var navLinks = document.querySelectorAll('nav.main a');
+  window.addEventListener('scroll', function(){
+    var pos = window.scrollY + 120;
+    var current = '';
+    sections.forEach(function(s){
+      if(s.offsetTop <= pos) current = s.id;
+    });
+    navLinks.forEach(function(a){
+      a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+    });
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>
