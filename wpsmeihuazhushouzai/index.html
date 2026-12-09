@@ -1,0 +1,853 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>wps美化助手在哪里_WPS美化助手入口位置_文档一键美化技巧</title>
+<meta name="description" content="wps美化助手在哪里？本文详解WPS美化助手的入口位置、打开方法、功能模块与实用技巧，教你快速找到并高效使用WPS美化助手完成文档、表格、演示的一键美化。">
+<meta name="keywords" content="wps美化助手在哪里,WPS美化助手入口,WPS文档一键美化">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --ink:#152238;
+  --ink-soft:#41546e;
+  --line:#dfe6f0;
+  --bg:#f4f7fc;
+  --card:#ffffff;
+  --primary:#1f6fe5;
+  --primary-deep:#14479a;
+  --accent:#ff7a45;
+  --mint:#12a594;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(21,34,56,.08);
+  --maxw:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--primary-deep);text-decoration:none}
+a:hover{text-decoration:underline}
+h1,h2,h3,h4{line-height:1.35;margin:0 0 .6em}
+p{margin:0 0 1em}
+.wrap{width:min(92%,var(--maxw));margin:0 auto}
+.skip{position:absolute;left:-9999px;top:0;background:var(--primary);color:#fff;padding:.6em 1em;border-radius:0 0 8px 0;z-index:99}
+.skip:focus{left:0}
+/* Header */
+header.site{
+  position:sticky;top:0;z-index:60;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav{display:flex;align-items:center;gap:1.2rem;min-height:66px}
+.logo{
+  font-size:1.22rem;font-weight:800;letter-spacing:.5px;
+  color:var(--primary-deep);white-space:nowrap;
+}
+.logo span{color:var(--accent)}
+.logo:hover{text-decoration:none}
+.nav-links{display:flex;gap:.3rem;margin-left:auto;list-style:none;padding:0;align-items:center}
+.nav-links a{
+  display:block;padding:.45rem .72rem;border-radius:9px;
+  color:var(--ink-soft);font-size:.94rem;font-weight:600;
+}
+.nav-links a:hover,.nav-links a:focus-visible{background:#eaf2ff;color:var(--primary-deep);text-decoration:none}
+.btn{
+  display:inline-block;border:0;cursor:pointer;font-family:inherit;
+  background:var(--primary);color:#fff;font-weight:700;
+  padding:.6rem 1.15rem;border-radius:10px;font-size:.94rem;
+  transition:transform .18s ease,box-shadow .18s ease,background .18s ease;
+}
+.btn:hover{background:var(--primary-deep);transform:translateY(-2px);box-shadow:0 8px 18px rgba(31,111,229,.28);text-decoration:none}
+.btn:focus-visible{outline:3px solid #a9c8ff;outline-offset:2px}
+.btn.ghost{background:#fff;color:var(--primary-deep);border:1.5px solid #c5d8f7}
+.btn.ghost:hover{background:#eef5ff}
+.burger{
+  display:none;margin-left:auto;background:#eef5ff;border:1px solid var(--line);
+  border-radius:10px;width:44px;height:42px;cursor:pointer;
+  align-items:center;justify-content:center;flex-direction:column;gap:5px;
+}
+.burger span{display:block;width:20px;height:2px;background:var(--primary-deep);border-radius:2px;transition:.2s}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+@media(max-width:900px){
+  .burger{display:flex}
+  .nav-links{
+    position:absolute;top:100%;left:0;right:0;
+    flex-direction:column;align-items:stretch;gap:.15rem;
+    background:#fff;border-bottom:1px solid var(--line);
+    padding:.6rem 5%;max-height:0;overflow:hidden;
+    transition:max-height .28s ease;margin:0;
+  }
+  .nav-links.open{max-height:460px;padding:.8rem 5% 1.1rem}
+  .nav-links a{padding:.7rem .8rem}
+}
+/* Hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(900px 380px at 12% -10%,rgba(31,111,229,.18),transparent 70%),
+    radial-gradient(700px 340px at 92% 0%,rgba(255,122,69,.16),transparent 68%),
+    linear-gradient(180deg,#eaf2ff 0%,var(--bg) 100%);
+  padding:4.2rem 0 3.4rem;
+}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:2.6rem;align-items:center}
+.hero h1{font-size:clamp(1.7rem,3.4vw,2.6rem);letter-spacing:.5px}
+.hero h1 em{font-style:normal;color:var(--primary);position:relative;white-space:nowrap}
+.hero h1 em::after{
+  content:"";position:absolute;left:0;right:0;bottom:2px;height:9px;
+  background:rgba(255,122,69,.28);border-radius:4px;z-index:-1;
+}
+.hero .lead{font-size:1.04rem;color:var(--ink-soft);max-width:36em}
+.hero-tags{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.2rem 0 1.6rem;padding:0;list-style:none}
+.hero-tags li{
+  background:#fff;border:1px solid var(--line);border-radius:999px;
+  padding:.3rem .85rem;font-size:.86rem;color:var(--ink-soft);font-weight:600;
+}
+.hero-cta{display:flex;flex-wrap:wrap;gap:.75rem}
+.hero-figure{
+  background:#fff;border-radius:calc(var(--radius) + 6px);
+  box-shadow:var(--shadow);padding:.7rem;border:1px solid var(--line);
+  transform:rotate(-1.2deg);
+}
+.hero-figure img{border-radius:var(--radius)}
+.hero-figure figcaption{font-size:.82rem;color:#6a7c95;padding:.6rem .4rem .15rem;text-align:center}
+@media(max-width:860px){
+  .hero-grid{grid-template-columns:1fr;gap:1.8rem}
+  .hero{padding:2.6rem 0 2.4rem}
+  .hero-figure{transform:none}
+}
+/* Sections */
+section{padding:3.4rem 0}
+section:nth-of-type(even){background:#fff}
+.sec-head{max-width:44rem;margin-bottom:2rem}
+.sec-head .eyebrow{
+  display:inline-block;font-size:.8rem;font-weight:800;letter-spacing:2px;
+  color:var(--mint);text-transform:uppercase;margin-bottom:.4rem;
+}
+.sec-head h2{font-size:clamp(1.35rem,2.4vw,1.85rem)}
+.sec-head p{color:var(--ink-soft);margin:0}
+/* Anchor status cards */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.1rem;counter-reset:step}
+.step{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.5rem 1.3rem 1.3rem;position:relative;box-shadow:0 4px 14px rgba(21,34,56,.05);
+  transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+}
+.step:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#bcd4f8}
+.step::before{
+  counter-increment:step;content:counter(step);
+  position:absolute;top:-14px;left:1.2rem;
+  width:34px;height:34px;border-radius:10px;background:var(--primary);color:#fff;
+  display:grid;place-items:center;font-weight:800;font-size:.95rem;
+  box-shadow:0 6px 14px rgba(31,111,229,.28);
+}
+.step h3{font-size:1.03rem;margin:1rem 0 .5rem}
+.step p{font-size:.93rem;color:var(--ink-soft);margin:0}
+/* Entry table */
+.entry-table{width:100%;border-collapse:collapse;background:#fff;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.entry-table caption{text-align:left;font-weight:700;padding:0 0 .7rem;color:var(--ink-soft);font-size:.9rem}
+.entry-table th,.entry-table td{padding:.85rem 1rem;text-align:left;border-bottom:1px solid var(--line);font-size:.92rem;vertical-align:top}
+.entry-table thead th{background:#eaf2ff;color:var(--primary-deep);font-size:.88rem;letter-spacing:.5px}
+.entry-table tbody tr:hover{background:#f8fbff}
+.entry-table tbody tr:last-child td{border-bottom:0}
+.entry-table .k{font-weight:700;color:var(--ink);white-space:nowrap}
+@media(max-width:700px){
+  .entry-table{display:block;overflow-x:auto}
+  .entry-table table{min-width:560px}
+}
+/* Filters */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.6rem;align-items:center}
+.chip{
+  border:1.5px solid #cfdcf0;background:#fff;color:var(--ink-soft);
+  border-radius:999px;padding:.42rem 1rem;font-size:.88rem;font-weight:700;
+  cursor:pointer;font-family:inherit;transition:.18s;
+}
+.chip:hover{border-color:var(--primary);color:var(--primary-deep)}
+.chip:focus-visible{outline:3px solid #a9c8ff;outline-offset:2px}
+.chip.active{background:var(--primary);border-color:var(--primary);color:#fff}
+.search-box{margin-left:auto;display:flex;align-items:center;gap:.4rem;background:#fff;border:1.5px solid #cfdcf0;border-radius:999px;padding:.3rem .4rem .3rem 1rem}
+.search-box input{border:0;outline:0;font-family:inherit;font-size:.9rem;width:12rem;background:transparent;color:var(--ink)}
+.search-box button{background:var(--mint);border:0;color:#fff;border-radius:999px;padding:.35rem .9rem;font-family:inherit;font-weight:700;cursor:pointer;font-size:.85rem}
+@media(max-width:640px){
+  .search-box{width:100%;margin-left:0}
+  .search-box input{width:100%}
+}
+.filter-hint{font-size:.85rem;color:#6a7c95;margin:0 0 1.2rem}
+/* Modules grid */
+.grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:1.3rem}
+.card{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;box-shadow:0 4px 14px rgba(21,34,56,.05);
+  transition:transform .2s ease,box-shadow .2s ease;
+  display:flex;flex-direction:column;
+}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.card img{aspect-ratio:16/10;object-fit:cover;width:100%}
+.card-body{padding:1.2rem 1.2rem 1.3rem;display:flex;flex-direction:column;flex:1}
+.card h3{font-size:1.05rem;margin:0 0 .5rem}
+.card .tag{display:inline-block;font-size:.76rem;font-weight:800;color:var(--mint);letter-spacing:1px;margin-bottom:.45rem}
+.card p{font-size:.92rem;color:var(--ink-soft);flex:1}
+.card-foot{display:flex;align-items:center;gap:.6rem;margin-top:.6rem;border-top:1px dashed var(--line);padding-top:.75rem}
+.icon-btn{
+  display:inline-flex;align-items:center;gap:.35rem;
+  background:#f4f7fc;border:1px solid var(--line);border-radius:999px;
+  padding:.32rem .8rem;font-size:.82rem;font-family:inherit;font-weight:700;
+  color:var(--ink-soft);cursor:pointer;transition:.18s;
+}
+.icon-btn:hover{border-color:var(--primary);color:var(--primary-deep);background:#eef5ff}
+.icon-btn:focus-visible{outline:3px solid #a9c8ff;outline-offset:2px}
+.icon-btn.on{background:#fff1ea;border-color:#ffc4a8;color:#d4451a}
+.icon-btn.liked{background:#eef5ff;border-color:#a9c8ff;color:var(--primary-deep)}
+/* FAQ */
+.faq{max-width:52rem}
+.faq-item{border:1px solid var(--line);border-radius:12px;background:#fff;margin-bottom:.75rem;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;background:#fff;border:0;font-family:inherit;
+  font-size:1rem;font-weight:700;color:var(--ink);cursor:pointer;
+  padding:1.05rem 3rem 1.05rem 1.15rem;position:relative;
+}
+.faq-q:hover{background:#f8fbff}
+.faq-q:focus-visible{outline:3px solid #a9c8ff;outline-offset:-3px}
+.faq-q::after{
+  content:"+";position:absolute;right:1.1rem;top:50%;transform:translateY(-50%);
+  font-size:1.4rem;color:var(--primary);font-weight:700;transition:transform .2s;
+}
+.faq-q[aria-expanded="true"]::after{transform:translateY(-50%) rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease}
+.faq-a p{padding:0 1.15rem 1.1rem;margin:0;font-size:.94rem;color:var(--ink-soft)}
+/* Tips list */
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;list-style:none;padding:0;margin:0}
+.tips li{
+  background:#fff;border-left:4px solid var(--accent);border-radius:0 12px 12px 0;
+  padding:1rem 1.1rem;font-size:.93rem;color:var(--ink-soft);box-shadow:0 3px 10px rgba(21,34,56,.05);
+}
+.tips li strong{display:block;color:var(--ink);margin-bottom:.25rem;font-size:.98rem}
+/* About / CTA */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:2.2rem;align-items:center}
+.split img{border-radius:var(--radius);box-shadow:var(--shadow)}
+@media(max-width:800px){.split{grid-template-columns:1fr}}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:1rem;margin-top:1.4rem}
+.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:1rem;text-align:center}
+.stat b{display:block;font-size:1.5rem;color:var(--primary-deep)}
+.stat span{font-size:.82rem;color:#6a7c95}
+/* Toast */
+.toast{
+  position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);
+  background:var(--ink);color:#fff;padding:.7rem 1.3rem;border-radius:999px;
+  font-size:.9rem;font-weight:600;opacity:0;pointer-events:none;
+  transition:opacity .25s,transform .25s;z-index:120;box-shadow:0 10px 26px rgba(21,34,56,.3);
+  max-width:90vw;text-align:center;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+/* Back to top */
+#toTop{
+  position:fixed;right:20px;bottom:22px;width:46px;height:46px;border-radius:50%;
+  border:0;background:var(--primary);color:#fff;font-size:1.15rem;cursor:pointer;
+  box-shadow:0 8px 20px rgba(31,111,229,.35);opacity:0;pointer-events:none;
+  transition:opacity .25s,transform .25s;z-index:110;
+}
+#toTop.show{opacity:1;pointer-events:auto}
+#toTop:hover{transform:translateY(-3px);background:var(--primary-deep)}
+#toTop:focus-visible{outline:3px solid #a9c8ff;outline-offset:3px}
+/* Footer */
+footer.site{background:#101c30;color:#c3d0e4;padding:2.8rem 0 1.4rem;font-size:.92rem}
+footer.site a{color:#cfe0ff}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.6rem}
+@media(max-width:820px){.foot-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.foot-grid{grid-template-columns:1fr}}
+footer h4{color:#fff;font-size:.98rem;margin-bottom:.7rem}
+footer ul{list-style:none;padding:0;margin:0}
+footer li{margin-bottom:.4rem}
+footer .brand-note{font-size:.88rem;color:#93a6c2;margin-top:.7rem;max-width:26rem}
+.foot-bottom{border-top:1px solid #22314a;margin-top:2rem;padding-top:1rem;font-size:.82rem;color:#8d9fba;display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between}
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(16,28,48,.55);display:none;place-items:center;z-index:150;padding:1rem}
+.modal.show{display:grid}
+.modal-box{background:#fff;border-radius:18px;max-width:520px;width:100%;padding:1.8rem;box-shadow:0 24px 60px rgba(0,0,0,.3);position:relative}
+.modal-box h3{margin-top:0}
+.modal-box p{color:var(--ink-soft);font-size:.94rem}
+.modal-close{position:absolute;top:.7rem;right:.9rem;border:0;background:#f1f5fb;border-radius:8px;width:34px;height:34px;cursor:pointer;font-size:1rem;color:var(--ink-soft)}
+.modal-close:hover{background:#e2ebf8}
+.modal-box input{width:100%;border:1.5px solid #cfdcf0;border-radius:10px;padding:.65rem .8rem;font-family:inherit;margin-bottom:.8rem;font-size:.92rem}
+.modal-box input:focus{outline:2px solid #a9c8ff;border-color:var(--primary)}
+::selection{background:#c8dcff;color:var(--ink)}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳转到主要内容</a>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="logo" href="#top">WPS<span>美化助手</span></a>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="navlinks" aria-label="展开导航菜单">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="navlinks">
+      <li><a href="#entry">入口位置</a></li>
+      <li><a href="#modules">功能模块</a></li>
+      <li><a href="#guide">使用步骤</a></li>
+      <li><a href="#cases">场景案例</a></li>
+      <li><a href="#faq">常见问题</a></li>
+      <li><a href="#about">关于我们</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="main">
+<div id="top"></div>
+
+<!-- HERO -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap hero-grid">
+    <div>
+      <h1 id="hero-title">wps美化助手在哪里？<br><em>一篇文章</em>找到它的全部入口</h1>
+      <p class="lead">很多朋友在WPS里翻遍了菜单，仍然会问一句：wps美化助手在哪里。其实它就藏在文档、表格、演示的工具栏里，也可能以右侧边栏的面板形式出现。本页把入口位置、打开方式、功能差异与实战技巧一次讲清楚，让你不再多绕弯路。</p>
+      <ul class="hero-tags">
+        <li>文字文档入口</li>
+        <li>表格智能美化</li>
+        <li>演示模板套用</li>
+        <li>右侧边栏面板</li>
+      </ul>
+      <div class="hero-cta">
+        <a class="btn" href="#entry">查看入口位置</a>
+        <a class="btn ghost" href="#guide">查看使用步骤</a>
+      </div>
+    </div>
+    <figure class="hero-figure">
+      <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=900&q=70" alt="办公电脑屏幕上打开WPS文档并查找美化助手入口的界面场景" loading="eager" width="900" height="600">
+      <figcaption>在文档工具栏中定位美化助手，是提升排版效率的第一步。</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ENTRY -->
+<section id="entry" aria-labelledby="entry-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Entry Location</span>
+      <h2 id="entry-title">wps美化助手在哪里：三个高频入口位置</h2>
+      <p>不同版本、不同组件下，wps美化助手的入口名称与位置会略有差别。下面按文字、表格、演示三大组件，给出最常见的查找路径，并补充右侧边栏与全局搜索两种备用方式。</p>
+    </div>
+    <div class="grid-3">
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=700&q=70" alt="WPS文字文档工具栏中查找美化助手入口的操作示意" loading="lazy" width="700" height="440">
+        <div class="card-body">
+          <span class="tag">文字文档</span>
+          <h3>开始选项卡右侧的智能美化</h3>
+          <p>打开WPS文字后，先在顶部「开始」选项卡里向右侧寻找「智能美化」或「美化助手」按钮。若看不到，可点开右侧边栏面板，或在更多工具中展开。查找时建议先确认文档已完成基础内容录入，再调用美化助手。</p>
+          <div class="card-foot">
+            <button class="icon-btn like-btn" data-base="128" aria-pressed="false">👍 <span class="num">128</span></button>
+            <button class="icon-btn fav-btn" aria-pressed="false">☆ 收藏</button>
+          </div>
+        </div>
+      </article>
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=700&q=70" alt="WPS表格中选中数据区域后打开美化助手的界面" loading="lazy" width="700" height="440">
+        <div class="card-body">
+          <span class="tag">表格</span>
+          <h3>选中区域后出现的快捷入口</h3>
+          <p>在WPS表格里先选中数据区域，工具栏与右键菜单往往会给出「表格美化」「套用样式」等入口。如果找不到，可在「开始」选项卡下的样式区查看，或者使用顶部搜索框直接搜索「美化助手」，这是最快找到入口的方式之一。</p>
+          <div class="card-foot">
+            <button class="icon-btn like-btn" data-base="96" aria-pressed="false">👍 <span class="num">96</span></button>
+            <button class="icon-btn fav-btn" aria-pressed="false">☆ 收藏</button>
+          </div>
+        </div>
+      </article>
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=700&q=70" alt="WPS演示界面中调用美化助手进行页面配色的场景" loading="lazy" width="700" height="440">
+        <div class="card-body">
+          <span class="tag">演示</span>
+          <h3>设计选项卡中的一键美化</h3>
+          <p>WPS演示的入口通常位于「设计」选项卡，包含配色方案、字体搭配与页面版式建议。若希望整份演示统一风格，可在美化助手中选择模板后批量应用到全部页面。注意先保存当前版本，避免覆盖手动调整过的细节。</p>
+          <div class="card-foot">
+            <button class="icon-btn like-btn" data-base="143" aria-pressed="false">👍 <span class="num">143</span></button>
+            <button class="icon-btn fav-btn" aria-pressed="false">☆ 收藏</button>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div style="margin-top:2.2rem;overflow-x:auto">
+      <table class="entry-table">
+        <caption>不同组件下查找 wps美化助手 的路径对照</caption>
+        <thead>
+          <tr><th>组件</th><th>首选位置</th><th>备用位置</th><th>适合场景</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="k">文字文档</td><td>开始 → 智能美化</td><td>右侧边栏面板 / 工具搜索</td><td>报告、通知、方案书排版</td></tr>
+          <tr><td class="k">表格</td><td>选中区域 → 表格美化</td><td>开始 → 样式区 / 右键菜单</td><td>数据报表、台账、预算表</td></tr>
+          <tr><td class="k">演示</td><td>设计 → 一键美化</td><td>右侧主题面板 / 模板库</td><td>周报汇报、路演、培训课件</td></tr>
+          <tr><td class="k">PDF 转文档</td><td>工具 → 文档处理</td><td>顶部搜索「美化」</td><td>合同重排、资料整理</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- MODULES -->
+<section id="modules" aria-labelledby="modules-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Modules</span>
+      <h2 id="modules-title">美化助手能做什么：模块与筛选</h2>
+      <p>找到入口之后，了解各模块的能力边界同样重要。用下方的筛选按钮可以按组件与用途快速查看对应内容，也可以直接输入关键词搜索，例如输入「表格」「字体」「配色」即可过滤出相关卡片。</p>
+    </div>
+    <div class="filter-bar">
+      <button class="chip active" data-filter="all">全部</button>
+      <button class="chip" data-filter="doc">文字文档</button>
+      <button class="chip" data-filter="sheet">表格</button>
+      <button class="chip" data-filter="slide">演示</button>
+      <div class="search-box">
+        <input type="search" id="moduleSearch" placeholder="搜索模块，如 配色 / 字体" aria-label="搜索美化助手模块">
+        <button type="button" id="searchBtn">搜索</button>
+      </div>
+    </div>
+    <p class="filter-hint" id="filterHint" aria-live="polite">当前共显示 6 个模块，点击上方标签可继续筛选。</p>
+    <div class="grid-3" id="moduleGrid">
+      <article class="card" data-cat="doc" data-keys="一键排版 字体 段落 标题 层级">
+        <img src="https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=700&q=70" alt="文字文档一键排版后的标题与段落层级展示" loading="lazy" width="700" height="440">
+        <div class="card-body">
+          <span class="tag">文字文档</span>
+          <h3>一键排版与标题层级</h3>
+          <p>美化助手会对标题、正文、列表、引用进行统一的字号与间距处理，让层级一眼可见。适合篇幅较长的方案书与总结材料，能在几分钟内把杂乱格式整理成规范结构。</p>
+          <div class="card-foot">
+            <button class="icon-btn like-btn" data-base="211" aria-pressed="false">👍 <span class="num">211</span></button>
+            <button class="icon-btn fav-btn" aria-pressed="false">☆ 收藏</button>
+          </div>
+        </div>
+      </article>
+      <article class="card" data-cat="doc" data-keys="字体 配色 主题 风格 模板">
+        <img src="https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=700&q=70" alt="文字文档中的字体搭配与配色方案面板" loading="lazy" width="700" height="440">
+        <div class="card-body">
+          <span class="tag">文字文档</span>
+          <h3>字体与配色方案</h3>
+          <p>内置多套正文字体与强调色组合，避免自己费力挑选。选择方案后会同步应用到各级标题与表格边框，保持文档整体视觉一致，减少返工。</p>
+          <div class="card-foot">
+            <button class="icon-btn like-btn" data-base="168" aria-pressed="false">👍 <span class="num">168</span></button>
+            <button class="icon-btn fav-btn" aria-pressed="false">☆ 收藏</button>
+          </div>
+        </div>
+      </article>
+      <article class="card" data-cat="sheet" data-keys="表格 样式 斑马纹 边框 数据">
+        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=700&q=70" alt="表格数据区域应用斑马纹与边框美化效果" loading="lazy" width="700" height="440">
+        <div class="card-body">
+          <span class="tag">表格</span>
+          <h3>表格样式与斑马纹</h3>
+          <p>选好区域后应用表格美化，可自动添加隔行底色、表头强调与边框粗细。数据量大时，斑马纹能显著降低阅读串行的概率，报表交付更专业。</p>
+          <div class="card-foot">
+            <button class="icon-btn like-btn" data-base="187" aria-pressed="false">👍 <span class="num">187</span></button>
+            <button class="icon-btn fav-btn" aria-pressed="false">☆ 收藏</button>
+          </div>
+        </div>
+      </article>
+      <article class="card" data-cat="sheet" data-keys="条件格式 数据条 图标 颜色 预警">
+        <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=700&q=70" alt="表格中使用数据条与颜色标注进行可视化美化" loading="lazy" width="700" height="440">
+        <div class="card-body">
+          <span class="tag">表格</span>
+          <h3>数据可视化增强</h3>
+          <p>结合条件格式与数据条，把关键指标用颜色和长短条直观呈现。美化助手不会改变数据本身，只调整呈现方式，因此可以放心用于日常工作表。</p>
+          <div class="card-foot">
+            <button class="icon-btn like-btn" data-base="132" aria-pressed="false">👍 <span class="num">132</span></button>
+            <button class="icon-btn fav-btn" aria-pressed="false">☆ 收藏</button>
+          </div>
+        </div>
+      </article>
+      <article class="card" data-cat="slide" data-keys="演示 模板 版式 封面 目录">
+        <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=700&q=70" alt="演示文稿套用模板后的封面与目录页版式" loading="lazy" width="700" height="440">
+        <div class="card-body">
+          <span class="tag">演示</span>
+          <h3>整份演示模板套用</h3>
+          <p>从封面、目录到内容页统一版式，配色与字体自动匹配。适合时间紧、又要保证观感的汇报场景，套用后再逐页替换文字即可快速成稿。</p>
+          <div class="card-foot">
+            <button class="icon-btn like-btn" data-base="245" aria-pressed="false">👍 <span class="num">245</span></button>
+            <button class="icon-btn fav-btn" aria-pressed="false">☆ 收藏</button>
+          </div>
+        </div>
+      </article>
+      <article class="card" data-cat="slide" data-keys="图示 图示美化 图文 排版 图标">
+        <img src="https://images.unsplash.com/photo-1531403009284-440f080d1e12?auto=format&fit=crop&w=700&q=70" alt="演示页面中图文混排与图示美化效果" loading="lazy" width="700" height="440">
+        <div class="card-body">
+          <span class="tag">演示</span>
+          <h3>图文混排与图示优化</h3>
+          <p>把零散的文字块转换为图示结构，调整图片与文字的间距关系。对于流程说明、组织架构、要点罗列等页面，图示化能明显提升信息传达效率。</p>
+          <div class="card-foot">
+            <button class="icon-btn like-btn" data-base="174" aria-pressed="false">👍 <span class="num">174</span></button>
+            <button class="icon-btn fav-btn" aria-pressed="false">☆ 收藏</button>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- GUIDE -->
+<section id="guide" aria-labelledby="guide-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Workflow</span>
+      <h2 id="guide-title">从找到入口到落地成稿的四个步骤</h2>
+      <p>知道 wps美化助手在哪里只是开始，真正省时的是把它放进固定工作流。以下四步适用于大多数文档场景，建议按顺序执行，并在每一步后保存版本。</p>
+    </div>
+    <div class="steps">
+      <article class="step">
+        <h3>先整理内容结构</h3>
+        <p>把标题、正文、列表用样式标记清楚，再调用美化助手。结构清晰的文档，一键排版的效果通常更接近预期，后续微调也更少。</p>
+      </article>
+      <article class="step">
+        <h3>选择主题与配色</h3>
+        <p>根据文档用途挑选主题，正式报告偏稳重，活动方案可活泼一些。配色确定后再统一字体，避免反复切换造成风格混乱。</p>
+      </article>
+      <article class="step">
+        <h3>局部微调重点页面</h3>
+        <p>封面、摘要、结论页往往需要更多注意力。美化助手完成批量处理后，再对这些页面单独调整间距与强调元素，效率最高。</p>
+      </article>
+      <article class="step">
+        <h3>检查兼容与导出</h3>
+        <p>导出前检查分页、图片清晰度与字体是否被替换。跨设备打开时可能出现轻微差异，建议保留一份原始版本用于对照。</p>
+      </article>
+    </div>
+    <ul class="tips" style="margin-top:2rem">
+      <li><strong>入口找不到时先搜</strong>顶部工具搜索框输入「美化」，通常能直接定位按钮，比逐个选项卡翻找更快。</li>
+      <li><strong>版本差异要留意</strong>较新版本把入口放在右侧边栏，旧版本可能在开始选项卡，找不到时先更新客户端。</li>
+      <li><strong>批量前先备份</strong>整份套用模板前另存一份，万一风格不合适可以快速回到原始状态。</li>
+    </ul>
+  </div>
+</section>
+
+<!-- CASES -->
+<section id="cases" aria-labelledby="cases-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Scenarios</span>
+      <h2 id="cases-title">真实工作场景中的美化助手用法</h2>
+      <p>同样的入口，在不同岗位手里会用出不同效果。以下场景来自日常办公中最常见的几类需求，关注点是效率与观感的平衡。</p>
+    </div>
+    <div class="split">
+      <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=70" alt="团队办公环境中使用WPS美化助手处理周报与方案文档" loading="lazy" width="900" height="600">
+      <div>
+        <h3>周报与月报：让数据自己说话</h3>
+        <p>运营与行政岗位每周都要产出大量汇报材料。先在表格里完成数据整理，选中区域调用表格美化，添加斑马纹与表头强调，再把图表复制到文字文档中统一配色。这样一份周报的排版时间可以从半小时压到十分钟左右。</p>
+        <h3>方案书与投标文件：统一风格是专业度</h3>
+        <p>方案类文档动辄几十页，人工逐页调整标题与段落非常耗时。用美化助手一次性统一标题层级、正文行距与页边距，再对关键页做局部强化，整体观感更接近专业设计稿。</p>
+        <h3>培训课件：模板套用降低门槛</h3>
+        <p>非设计岗位做演示时，最容易出现的问题是页面风格不统一。通过演示美化套用整套模板，封面、目录、内容页会自动匹配，讲师只需专注内容本身。</p>
+        <div class="stats">
+          <div class="stat"><b>4</b><span>常见组件入口</span></div>
+          <div class="stat"><b>6</b><span>核心功能模块</span></div>
+          <div class="stat"><b>3</b><span>典型办公场景</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" aria-labelledby="faq-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">FAQ</span>
+      <h2 id="faq-title">关于 wps美化助手在哪里 的常见疑问</h2>
+      <p>以下是读者反馈最多的几个问题，点击标题即可展开查看回答。如果仍未解决，可以前往页脚的联系渠道反馈。</p>
+    </div>
+    <div class="faq">
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">为什么我的WPS里没有美化助手按钮？</button>
+        <div class="faq-a"><p>先确认客户端是否为较新版本，部分旧版本没有独立入口，功能可能合并在智能排版或主题面板中。其次检查当前文档类型，某些只读文件或受保护文档会限制工具调用。若仍找不到，可尝试在顶部搜索框输入相关关键词定位。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">美化助手会修改我的原始内容吗？</button>
+        <div class="faq-a"><p>它主要调整格式与样式，包括字体、字号、间距、边框与配色，不会主动改写文字内容。但整份套用模板时可能改变段落结构呈现方式，建议操作前另存一份副本，便于对照和回退。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">表格美化和条件格式有什么区别？</button>
+        <div class="faq-a"><p>表格美化侧重外观，例如表头强调、隔行底色、边框粗细；条件格式侧重规则，根据数值自动变色或添加数据条。两者可以叠加使用，先做外观统一，再叠加规则提示，阅读体验更清晰。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">移动端能找到美化助手吗？</button>
+        <div class="faq-a"><p>移动端功能相对精简，入口通常在编辑界面的工具面板中，能力以快速排版和模板套用为主。复杂排版仍建议在桌面端完成，移动端用于查看与轻量调整。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">套用模板后导出PDF字体变了怎么办？</button>
+        <div class="faq-a"><p>常见原因是导出环境缺少对应字体。可在导出设置中嵌入字体，或改用系统通用字体方案。导出前建议预览关键页面，确认分页与字体替换没有影响整体观感。</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" aria-labelledby="about-title">
+  <div class="wrap split">
+    <div>
+      <span class="eyebrow" style="display:inline-block;font-size:.8rem;font-weight:800;letter-spacing:2px;color:var(--mint);margin-bottom:.4rem">About</span>
+      <h2 id="about-title">我们为什么持续更新这份入口指南</h2>
+      <p>WPS的界面会随版本迭代调整，昨天还在一级工具栏的按钮，今天可能挪到了右侧面板。我们持续整理「wps美化助手在哪里」这个高频问题，把入口位置、模块能力与使用技巧放在同一页，方便你随时查阅。</p>
+      <p>本页内容围绕文档、表格、演示三类组件的实际使用展开，所有示例均从日常办公场景出发。你可以把本页加入收藏，在找不到入口时快速定位，也可以把链接分享给同样被排版困扰的同事。</p>
+      <div class="hero-cta">
+        <button class="btn" id="copyLink" type="button">复制本页链接</button>
+        <button class="btn ghost" id="openTip" type="button">分享使用小贴士</button>
+      </div>
+    </div>
+    <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=900&q=70" alt="整理WPS美化助手入口与使用技巧的办公桌面场景" loading="lazy" width="900" height="600">
+  </div>
+</section>
+</main>
+
+<!-- MODAL -->
+<div class="modal" id="tipModal" role="dialog" aria-modal="true" aria-labelledby="tipTitle">
+  <div class="modal-box">
+    <button class="modal-close" id="closeTip" aria-label="关闭弹窗">✕</button>
+    <h3 id="tipTitle">美化助手使用小贴士</h3>
+    <p>1. 先用样式标记标题层级，再一键美化，效果更稳定。</p>
+    <p>2. 表格先选中区域，再调用表格美化，可避免整表被误改。</p>
+    <p>3. 套用模板前另存副本，回退成本更低。</p>
+    <input type="text" id="tipInput" placeholder="留下你遇到的入口问题（前端演示）" aria-label="输入问题">
+    <button class="btn" id="tipSubmit" type="button">提交反馈</button>
+  </div>
+</div>
+
+<button id="toTop" aria-label="回到页面顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<footer class="site">
+  <div class="wrap foot-grid">
+    <div>
+      <h4>WPS美化助手</h4>
+      <p class="brand-note">wps美化助手在哪里？这里整理了文字、表格、演示三大组件的入口位置、功能模块与实战技巧，帮助你把排版时间省下来做更重要的事。</p>
+    </div>
+    <div>
+      <h4>快速导航</h4>
+      <ul>
+        <li><a href="#entry">入口位置对照</a></li>
+        <li><a href="#modules">功能模块筛选</a></li>
+        <li><a href="#guide">四步使用流程</a></li>
+        <li><a href="#cases">办公场景案例</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>常见问题</h4>
+      <ul>
+        <li><a href="#faq">找不到按钮怎么办</a></li>
+        <li><a href="#faq">是否修改原始内容</a></li>
+        <li><a href="#faq">表格美化与条件格式</a></li>
+        <li><a href="#faq">导出PDF字体问题</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>联系与反馈</h4>
+      <ul>
+        <li>入口问题收集：反馈入口</li>
+        <li>内容更新：2026年12月3日</li>
+        <li><a href="#about">关于本页指南</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap foot-bottom">
+    <span>© 2026 WPS美化助手入口指南 · 内容仅用于办公技巧交流</span>
+    <span>关键词：wps美化助手在哪里</span>
+  </div>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "WPS美化助手入口指南",
+  "alternateName": "wps美化助手在哪里",
+  "url": "https://example.com/wps-beautify-assistant",
+  "description": "详解WPS美化助手的入口位置、打开方法、功能模块与实用技巧，帮助用户快速找到并高效使用美化助手完成文档美化。",
+  "inLanguage": "zh-CN",
+  "dateModified": "2026-12-03",
+  "publisher": {
+    "@type": "Organization",
+    "name": "WPS美化助手入口指南"
+  }
+}
+</script>
+
+<script>
+(function(){
+  "use strict";
+  // Mobile nav
+  var burger = document.getElementById('burger');
+  var navlinks = document.getElementById('navlinks');
+  if (burger && navlinks) {
+    burger.addEventListener('click', function(){
+      var open = navlinks.classList.toggle('open');
+      burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    navlinks.addEventListener('click', function(e){
+      if (e.target.tagName === 'A') {
+        navlinks.classList.remove('open');
+        burger.setAttribute('aria-expanded','false');
+      }
+    });
+  }
+
+  // Toast
+  var toast = document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    if (!toast) return;
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  // Likes
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var numEl = btn.querySelector('.num');
+      var base = parseInt(btn.getAttribute('data-base'), 10);
+      var liked = btn.classList.toggle('liked');
+      btn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+      if (numEl) numEl.textContent = liked ? (base + 1) : base;
+      showToast(liked ? '已点赞，感谢支持' : '已取消点赞');
+    });
+  });
+
+  // Favorites
+  document.querySelectorAll('.fav-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var on = btn.classList.toggle('on');
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      btn.textContent = on ? '★ 已收藏' : '☆ 收藏';
+      showToast(on ? '已加入收藏' : '已取消收藏');
+    });
+  });
+
+  // Module filter
+  var chips = document.querySelectorAll('.chip');
+  var cards = document.querySelectorAll('#moduleGrid .card');
+  var hint = document.getElementById('filterHint');
+  var input = document.getElementById('moduleSearch');
+  var searchBtn = document.getElementById('searchBtn');
+  var currentFilter = 'all';
+  var currentQuery = '';
+
+  function applyFilter(){
+    var visible = 0;
+    cards.forEach(function(card){
+      var cat = card.getAttribute('data-cat');
+      var text = (card.textContent || '').toLowerCase();
+      var keys = (card.getAttribute('data-keys') || '').toLowerCase();
+      var okCat = currentFilter === 'all' || cat === currentFilter;
+      var okQuery = !currentQuery || text.indexOf(currentQuery) !== -1 || keys.indexOf(currentQuery) !== -1;
+      var show = okCat && okQuery;
+      card.style.display = show ? '' : 'none';
+      if (show) visible++;
+    });
+    if (hint) hint.textContent = '当前共显示 ' + visible + ' 个模块' + (currentQuery ? '，关键词：' + currentQuery : '') + '。';
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); });
+      chip.classList.add('active');
+      currentFilter = chip.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+
+  function doSearch(){
+    currentQuery = (input && input.value ? input.value : '').trim().toLowerCase();
+    applyFilter();
+    if (currentQuery && hint && hint.textContent.indexOf('0 个') !== -1) {
+      showToast('没有匹配的模块，换个关键词试试');
+    }
+  }
+  if (searchBtn) searchBtn.addEventListener('click', doSearch);
+  if (input) {
+    input.addEventListener('input', function(){
+      if (input.value.trim() === '') doSearch();
+    });
+    input.addEventListener('keydown', function(e){
+      if (e.key === 'Enter') { e.preventDefault(); doSearch(); }
+    });
+  }
+
+  // FAQ accordion
+  document.querySelectorAll('.faq-q').forEach(function(q){
+    q.addEventListener('click', function(){
+      var expanded = q.getAttribute('aria-expanded') === 'true';
+      var panel = q.nextElementSibling;
+      // close others
+      document.querySelectorAll('.faq-q').forEach(function(other){
+        if (other !== q) {
+          other.setAttribute('aria-expanded','false');
+          var p = other.nextElementSibling;
+          if (p) p.style.maxHeight = '0px';
+        }
+      });
+      q.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+      if (panel) panel.style.maxHeight = expanded ? '0px' : (panel.scrollHeight + 20) + 'px';
+    });
+  });
+
+  // Copy link
+  var copyBtn = document.getElementById('copyLink');
+  if (copyBtn) {
+    copyBtn.addEventListener('click', function(){
+      var url = window.location.href;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(function(){
+          showToast('链接已复制到剪贴板');
+        }, function(){
+          showToast('复制失败，请手动复制地址栏链接');
+        });
+      } else {
+        showToast('链接：' + url);
+      }
+    });
+  }
+
+  // Modal
+  var modal = document.getElementById('tipModal');
+  var openTip = document.getElementById('openTip');
+  var closeTip = document.getElementById('closeTip');
+  var tipSubmit = document.getElementById('tipSubmit');
+  var tipInput = document.getElementById('tipInput');
+  if (openTip) openTip.addEventListener('click', function(){
+    modal.classList.add('show');
+    if (tipInput) tipInput.focus();
+  });
+  if (closeTip) closeTip.addEventListener('click', function(){ modal.classList.remove('show'); });
+  if (modal) modal.addEventListener('click', function(e){ if (e.target === modal) modal.classList.remove('show'); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && modal) modal.classList.remove('show'); });
+  if (tipSubmit) tipSubmit.addEventListener('click', function(){
+    var v = tipInput && tipInput.value ? tipInput.value.trim() : '';
+    if (v) {
+      modal.classList.remove('show');
+      if (tipInput) tipInput.value = '';
+      showToast('反馈已记录，感谢你的分享');
+    } else {
+      showToast('请先填写你的问题');
+    }
+  });
+
+  // Back to top
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if (toTop) toTop.classList.toggle('show', window.scrollY > 420);
+  }, {passive:true});
+  if (toTop) toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  // Init
+  applyFilter();
+})();
+</script>
+</body>
+      </html>
