@@ -1,0 +1,783 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>91油管18_短视频创作者社区_影像内容分享平台</title>
+<meta name="description" content="91油管18是以短视频创作为核心的影像内容分享社区，汇聚创作者影像作品、拍摄技巧与行业资讯，提供创作者社区交流与作品展示服务。">
+<meta name="keywords" content="91油管18,短视频创作者社区,影像内容分享平台">
+<meta name="author" content="91油管18">
+<meta property="og:title" content="91油管18_短视频创作者社区_影像内容分享平台">
+<meta property="og:description" content="91油管18是以短视频创作为核心的影像内容分享社区，汇聚创作者影像作品、拍摄技巧与行业资讯。">
+<meta property="og:type" content="website">
+<style>
+:root{
+  --brand:#2f6df6;
+  --brand-dark:#1c4bc4;
+  --accent:#ff7a45;
+  --ink:#1b2333;
+  --ink-2:#43506b;
+  --muted:#6d7891;
+  --line:#e2e8f3;
+  --bg:#f5f8fe;
+  --card:#ffffff;
+  --soft:#eaf1ff;
+  --radius:16px;
+  --shadow:0 8px 28px rgba(31,64,145,.10);
+  --shadow-hover:0 16px 40px rgba(31,64,145,.18);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:16px;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand);text-decoration:none}
+a:hover,a:focus{color:var(--brand-dark);text-decoration:underline}
+button{font-family:inherit;cursor:pointer}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+
+/* 顶栏 */
+.topbar{background:#0e1a36;color:#c7d5f2;font-size:.82rem;padding:.4rem 0}
+.topbar .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.topbar span{letter-spacing:.02em}
+
+/* 头部导航 */
+header.site-head{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+  box-shadow:0 2px 14px rgba(20,45,110,.05);
+}
+.nav-row{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0}
+.logo{font-size:1.35rem;font-weight:800;color:var(--brand);letter-spacing:.03em;display:flex;align-items:center;gap:.5rem}
+.logo:hover{text-decoration:none;color:var(--brand-dark)}
+.logo .dot{width:.62rem;height:.62rem;border-radius:50%;background:var(--accent);display:inline-block}
+nav.main-nav ul{list-style:none;display:flex;gap:1.4rem}
+nav.main-nav a{color:var(--ink-2);font-weight:600;font-size:.95rem;padding:.3rem 0;position:relative}
+nav.main-nav a::after{content:"";position:absolute;left:0;bottom:-2px;width:0;height:2px;background:var(--brand);transition:width .25s}
+nav.main-nav a:hover{text-decoration:none;color:var(--brand)}
+nav.main-nav a:hover::after{width:100%}
+.nav-tools{display:flex;align-items:center;gap:.6rem}
+.search-box{display:flex;align-items:center;background:var(--soft);border-radius:999px;padding:.28rem .4rem .28rem .9rem;border:1px solid transparent;transition:.2s}
+.search-box:focus-within{border-color:var(--brand);background:#fff;box-shadow:0 0 0 3px rgba(47,109,246,.15)}
+.search-box input{border:none;background:transparent;outline:none;font-size:.9rem;width:10.5rem;color:var(--ink)}
+.search-box button{background:var(--brand);color:#fff;border:none;border-radius:999px;padding:.4rem .85rem;font-size:.85rem;font-weight:600;transition:.2s}
+.search-box button:hover{background:var(--brand-dark)}
+.menu-toggle{display:none;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:.45rem .7rem;font-size:1.15rem;color:var(--brand);line-height:1}
+
+/* Hero */
+.hero{position:relative;overflow:hidden;padding:3.6rem 0 3.2rem;background:linear-gradient(135deg,#eaf2ff 0%,#f6f9ff 45%,#fff3ec 100%)}
+.hero::before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(47,109,246,.16),transparent 70%);top:-140px;right:-90px}
+.hero::after{content:"";position:absolute;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(255,122,69,.15),transparent 70%);bottom:-150px;left:-80px}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:2.6rem;align-items:center;position:relative;z-index:1}
+.hero h1{font-size:clamp(1.8rem,3.4vw,2.7rem);line-height:1.3;font-weight:800;letter-spacing:.01em}
+.hero h1 em{font-style:normal;color:var(--brand);position:relative}
+.hero h1 em::after{content:"";position:absolute;left:0;right:0;bottom:.08em;height:.34em;background:rgba(255,122,69,.28);z-index:-1;border-radius:3px}
+.hero p.lead{margin-top:1.1rem;color:var(--ink-2);font-size:1.02rem;max-width:34rem}
+.hero-actions{display:flex;gap:.9rem;flex-wrap:wrap;margin-top:1.7rem}
+.btn{display:inline-block;border:none;border-radius:999px;padding:.78rem 1.7rem;font-size:.96rem;font-weight:700;transition:.22s;text-align:center}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 8px 20px rgba(47,109,246,.32)}
+.btn-primary:hover{background:var(--brand-dark);color:#fff;text-decoration:none;transform:translateY(-2px);box-shadow:0 12px 26px rgba(47,109,246,.4)}
+.btn-ghost{background:#fff;color:var(--brand);border:2px solid var(--brand)}
+.btn-ghost:hover{background:var(--brand);color:#fff;text-decoration:none;transform:translateY(-2px)}
+.hero-stats{display:flex;gap:2.2rem;margin-top:2.2rem;flex-wrap:wrap}
+.hero-stats div strong{display:block;font-size:1.5rem;color:var(--brand-dark);font-weight:800}
+.hero-stats div span{font-size:.85rem;color:var(--muted)}
+.hero-visual{position:relative}
+.hero-visual img{border-radius:22px;box-shadow:var(--shadow);aspect-ratio:4/3;object-fit:cover;width:100%}
+.hero-badge{position:absolute;background:#fff;border-radius:14px;box-shadow:var(--shadow);padding:.7rem 1rem;font-size:.82rem;font-weight:700;color:var(--ink-2);display:flex;align-items:center;gap:.5rem}
+.hero-badge.b1{top:8%;left:-6%}
+.hero-badge.b2{bottom:9%;right:-4%}
+.hero-badge .dotp{width:.55rem;height:.55rem;border-radius:50%;background:#22c55e}
+
+/* 通用 section */
+section{padding:3.4rem 0}
+.section-head{max-width:44rem;margin-bottom:2.2rem}
+.section-head .eyebrow{display:inline-block;font-size:.8rem;font-weight:800;letter-spacing:.14em;color:var(--brand);background:var(--soft);padding:.25rem .8rem;border-radius:999px;margin-bottom:.7rem}
+h2{font-size:clamp(1.4rem,2.6vw,2rem);font-weight:800;line-height:1.35;letter-spacing:.01em}
+h3{font-size:1.15rem;font-weight:700;line-height:1.45}
+.section-head p{color:var(--muted);margin-top:.7rem}
+
+/* 筛选 */
+.filter-bar{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1.8rem}
+.chip{background:#fff;border:1px solid var(--line);color:var(--ink-2);border-radius:999px;padding:.42rem 1.05rem;font-size:.87rem;font-weight:600;transition:.2s}
+.chip:hover{border-color:var(--brand);color:var(--brand)}
+.chip.active{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 6px 16px rgba(47,109,246,.28)}
+
+/* 卡片网格 */
+.grid{display:grid;gap:1.5rem;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+.card{background:var(--card);border-radius:var(--radius);border:1px solid var(--line);overflow:hidden;box-shadow:0 2px 10px rgba(31,64,145,.04);transition:transform .25s,box-shadow .25s,border-color .25s;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow-hover);border-color:#c8d8ff}
+.card-img{position:relative;overflow:hidden;aspect-ratio:16/10;background:var(--soft)}
+.card-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card:hover .card-img img{transform:scale(1.06)}
+.card-tag{position:absolute;top:.7rem;left:.7rem;background:rgba(14,26,54,.78);color:#fff;font-size:.74rem;font-weight:600;padding:.2rem .65rem;border-radius:999px;backdrop-filter:blur(4px)}
+.card-body{padding:1.1rem 1.2rem 1.3rem;display:flex;flex-direction:column;gap:.55rem;flex:1}
+.card-body h3{font-size:1.05rem}
+.card-body p{font-size:.9rem;color:var(--muted);flex:1}
+.card-meta{display:flex;justify-content:space-between;align-items:center;font-size:.8rem;color:var(--muted);border-top:1px dashed var(--line);padding-top:.7rem;margin-top:.2rem}
+.like-btn{background:none;border:none;font-size:.84rem;color:var(--muted);display:inline-flex;align-items:center;gap:.3rem;padding:.2rem .4rem;border-radius:8px;transition:.2s}
+.like-btn:hover{background:var(--soft);color:var(--brand)}
+.like-btn.liked{color:var(--accent);font-weight:700}
+.like-btn.liked .ico{transform:scale(1.2)}
+.ico{transition:transform .2s;display:inline-block}
+
+/* 数据/介绍板块 */
+.intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:2.4rem;align-items:center}
+.intro-grid img{border-radius:18px;box-shadow:var(--shadow)}
+.intro-text p{color:var(--ink-2);margin-bottom:1rem}
+.feature-list{list-style:none;display:grid;gap:.9rem;margin-top:1.3rem}
+.feature-list li{display:flex;gap:.8rem;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:12px;padding:.85rem 1rem}
+.feature-list .fnum{flex:none;width:1.9rem;height:1.9rem;border-radius:10px;background:var(--soft);color:var(--brand);display:grid;place-items:center;font-weight:800;font-size:.85rem}
+.feature-list strong{display:block;font-size:.96rem}
+.feature-list small{color:var(--muted);font-size:.84rem}
+
+/* 文章列表 */
+.article-list{display:grid;gap:1.2rem;grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}
+.article{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem 1.4rem;transition:.25s;display:flex;flex-direction:column;gap:.5rem}
+.article:hover{box-shadow:var(--shadow-hover);border-color:#c8d8ff;transform:translateY(-3px)}
+.article .meta{font-size:.78rem;color:var(--muted);display:flex;gap:.8rem;flex-wrap:wrap}
+.article .meta .cat{color:var(--brand);font-weight:700}
+.article h3{font-size:1.06rem}
+.article p{font-size:.9rem;color:var(--ink-2)}
+.article .more{font-size:.86rem;font-weight:700;margin-top:auto;color:var(--brand)}
+
+/* 明星/人物 */
+.people{display:grid;gap:1.4rem;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.person{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem 1.1rem;text-align:center;transition:.25s}
+.person:hover{box-shadow:var(--shadow-hover);transform:translateY(-4px)}
+.person img{width:88px;height:88px;border-radius:50%;object-fit:cover;margin:0 auto .8rem;border:3px solid var(--soft)}
+.person h3{font-size:1rem}
+.person .role{font-size:.8rem;color:var(--accent);font-weight:700;margin-bottom:.4rem}
+.person p{font-size:.84rem;color:var(--muted)}
+
+/* FAQ */
+.faq{max-width:52rem;margin:0 auto;display:grid;gap:.9rem}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:.25s}
+.faq-item.open{border-color:#bcd0ff;box-shadow:var(--shadow)}
+.faq-q{width:100%;background:none;border:none;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.05rem 1.3rem;font-size:.98rem;font-weight:700;color:var(--ink)}
+.faq-q:hover{color:var(--brand)}
+.faq-q .sign{flex:none;width:1.5rem;height:1.5rem;border-radius:50%;background:var(--soft);color:var(--brand);display:grid;place-items:center;font-size:1rem;font-weight:800;transition:.25s}
+.faq-item.open .sign{background:var(--brand);color:#fff;transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease;padding:0 1.3rem}
+.faq-a p{font-size:.9rem;color:var(--ink-2);padding-bottom:1.1rem}
+.faq-item.open .faq-a{max-height:300px}
+
+/* 投稿 / 互动条 */
+.cta-band{background:linear-gradient(120deg,var(--brand-dark),var(--brand) 60%,#4f8bff);color:#fff;border-radius:22px;padding:2.6rem 2rem;text-align:center;box-shadow:0 20px 44px rgba(31,76,196,.3)}
+.cta-band h2{color:#fff}
+.cta-band p{color:#dce7ff;max-width:40rem;margin:.8rem auto 1.6rem;font-size:.95rem}
+.cta-band .btn-primary{background:#fff;color:var(--brand-dark)}
+.cta-band .btn-primary:hover{background:var(--accent);color:#fff}
+.cta-band .btn-line{background:transparent;border:2px solid rgba(255,255,255,.75);color:#fff}
+.cta-band .btn-line:hover{background:#fff;color:var(--brand-dark);text-decoration:none}
+.cta-actions{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap}
+
+/* 页脚 */
+footer.site-foot{background:#0e1a36;color:#a9b8d6;padding:3rem 0 1.4rem;margin-top:1rem}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:2rem}
+footer.site-foot h3{color:#fff;font-size:1rem;margin-bottom:.9rem}
+footer.site-foot ul{list-style:none;display:grid;gap:.55rem}
+footer.site-foot a{color:#a9b8d6;font-size:.88rem}
+footer.site-foot a:hover{color:#fff;text-decoration:none}
+.foot-brand p{font-size:.88rem;line-height:1.8;margin-top:.7rem;max-width:22rem}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.1);margin-top:2.2rem;padding-top:1.2rem;font-size:.8rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+
+/* Toast & 回到顶部 */
+#toast{position:fixed;left:50%;bottom:2.2rem;transform:translate(-50%,20px);background:#0e1a36;color:#fff;padding:.7rem 1.5rem;border-radius:999px;font-size:.88rem;opacity:0;pointer-events:none;transition:.3s;z-index:200;box-shadow:0 10px 26px rgba(0,0,0,.3)}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+#toTop{position:fixed;right:1.4rem;bottom:1.4rem;width:2.9rem;height:2.9rem;border-radius:50%;border:none;background:var(--brand);color:#fff;font-size:1.2rem;box-shadow:0 8px 22px rgba(47,109,246,.4);opacity:0;pointer-events:none;transition:.3s;z-index:90}
+#toTop.show{opacity:1;pointer-events:auto}
+#toTop:hover{background:var(--brand-dark)}
+
+/* 弹窗 */
+.modal-mask{position:fixed;inset:0;background:rgba(11,22,48,.55);backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;z-index:150;padding:1.2rem}
+.modal-mask.show{display:flex}
+.modal{background:#fff;border-radius:18px;max-width:26rem;width:100%;padding:1.8rem;box-shadow:0 24px 60px rgba(0,0,0,.3);position:relative;animation:pop .25s ease}
+@keyframes pop{from{transform:scale(.94);opacity:0}to{transform:scale(1);opacity:1}}
+.modal h3{margin-bottom:.6rem}
+.modal p{font-size:.9rem;color:var(--ink-2);margin-bottom:1.1rem}
+.modal .close{position:absolute;top:.8rem;right:.9rem;background:none;border:none;font-size:1.3rem;color:var(--muted)}
+.modal .close:hover{color:var(--ink)}
+.modal input,.modal textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:.65rem .8rem;font-family:inherit;font-size:.9rem;margin-bottom:.8rem;outline:none}
+.modal input:focus,.modal textarea:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(47,109,246,.15)}
+
+/* 响应式 */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:2rem}
+  .hero-visual{max-width:34rem}
+  .intro-grid{grid-template-columns:1fr;gap:1.8rem}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .menu-toggle{display:inline-block}
+  nav.main-nav{position:absolute;top:100%;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 12px 24px rgba(20,45,110,.1);max-height:0;overflow:hidden;transition:max-height .3s ease}
+  nav.main-nav.open{max-height:340px}
+  nav.main-nav ul{flex-direction:column;gap:0;padding:.6rem 0}
+  nav.main-nav li{padding:.15rem 4vw}
+  nav.main-nav a{display:block;padding:.6rem 0}
+  .nav-row{position:relative;flex-wrap:wrap}
+  .search-box{order:3;width:100%;margin-top:.4rem}
+  .search-box input{flex:1;width:auto}
+  .hero{padding:2.4rem 0}
+  .hero-badge{display:none}
+  .hero-stats{gap:1.6rem}
+  section{padding:2.4rem 0}
+  .foot-grid{grid-template-columns:1fr}
+  .topbar .wrap{justify-content:center;text-align:center}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <span>91油管18 · 影像内容分享平台</span>
+    <span>2026 年 12 月 3 日 · 创作者社区持续更新</span>
+  </div>
+</div>
+
+<header class="site-head">
+  <div class="wrap nav-row">
+    <a href="#top" class="logo" aria-label="91油管18 首页"><span class="dot"></span>91油管18</a>
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#top">首页</a></li>
+        <li><a href="#works">影像作品</a></li>
+        <li><a href="#about">社区介绍</a></li>
+        <li><a href="#insight">行业观察</a></li>
+        <li><a href="#people">创作者</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </nav>
+    <div class="nav-tools">
+      <div class="search-box">
+        <input type="search" id="searchInput" placeholder="搜索作品、话题、创作者" aria-label="站内搜索">
+        <button type="button" id="searchBtn">搜索</button>
+      </div>
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainNav" aria-label="展开导航菜单">☰</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div class="hero-text">
+        <h1 id="hero-title">91油管18：让每一段<em>短视频创作</em>都被认真看见</h1>
+        <p class="lead">91油管18 是一个聚焦短视频创作者的影像内容分享社区。这里聚合创作案例、拍摄方法、剪辑思路与社区话题，帮助创作者把想法变成可被观看、可被讨论的作品。</p>
+        <div class="hero-actions">
+          <a href="#works" class="btn btn-primary">浏览影像作品</a>
+          <a href="#about" class="btn btn-ghost">了解社区定位</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>12.6万</strong><span>创作者注册</span></div>
+          <div><strong>48万+</strong><span>影像作品</span></div>
+          <div><strong>3200万</strong><span>月播放量</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?auto=format&fit=crop&w=900&q=70" alt="91油管18 短视频创作者在工作室中使用相机与补光灯拍摄影像内容" width="900" height="675" loading="eager">
+        <div class="hero-badge b1"><span class="dotp"></span>创作者在线交流中</div>
+        <div class="hero-badge b2">今日新增 1,286 条作品</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 影像作品 -->
+  <section id="works" aria-labelledby="works-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">WORKS</span>
+        <h2 id="works-title">精选影像作品与创作案例</h2>
+        <p>从城市纪录到生活片段，91油管18 汇集不同类型的短视频创作样本。按主题筛选，找到与你创作方向相近的内容。</p>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="作品标签筛选">
+        <button class="chip active" data-filter="all">全部作品</button>
+        <button class="chip" data-filter="city">城市纪录</button>
+        <button class="chip" data-filter="life">生活影像</button>
+        <button class="chip" data-filter="skill">拍摄技巧</button>
+        <button class="chip" data-filter="edit">剪辑思路</button>
+      </div>
+
+      <div class="grid" id="workGrid">
+        <article class="card" data-cat="city">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1502920917128-1aa500764cbd?auto=format&fit=crop&w=640&q=70" alt="城市夜景短视频拍摄案例，天台视角下的城市灯光与车流" loading="lazy" width="640" height="400">
+            <span class="card-tag">城市纪录</span>
+          </div>
+          <div class="card-body">
+            <h3>天台三分钟：夜色城市的另一种打开方式</h3>
+            <p>作者用固定机位与延时摄影记录城市从黄昏到深夜的过渡，画面节奏平稳，适合学习空镜衔接。</p>
+            <div class="card-meta">
+              <span>林间影像 · 12月2日</span>
+              <button class="like-btn" data-likes="238"><span class="ico">♡</span><span class="num">238</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="life">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=640&q=70" alt="生活影像短视频，厨房中制作早餐的手部特写与自然光" loading="lazy" width="640" height="400">
+            <span class="card-tag">生活影像</span>
+          </div>
+          <div class="card-body">
+            <h3>清晨七点的厨房：一支关于早餐的短纪录</h3>
+            <p>全片使用自然光与手持镜头，保留环境声，呈现真实的生活质感，适合日常向创作者参考。</p>
+            <div class="card-meta">
+              <span>阿慢的镜头 · 12月1日</span>
+              <button class="like-btn" data-likes="196"><span class="ico">♡</span><span class="num">196</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="skill">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=640&q=70" alt="拍摄技巧教学场景，手持相机对焦与稳定器操作演示" loading="lazy" width="640" height="400">
+            <span class="card-tag">拍摄技巧</span>
+          </div>
+          <div class="card-body">
+            <h3>手持运镜不稳？三个细节让画面立刻变顺</h3>
+            <p>从重心、步伐到呼吸控制，逐项拆解手持拍摄的稳定性训练方法，并给出可复用的练习计划。</p>
+            <div class="card-meta">
+              <span>镜先生说 · 11月30日</span>
+              <button class="like-btn" data-likes="412"><span class="ico">♡</span><span class="num">412</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="edit">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=640&q=70" alt="剪辑思路分享，剪辑软件时间线与多轨道素材排列" loading="lazy" width="640" height="400">
+            <span class="card-tag">剪辑思路</span>
+          </div>
+          <div class="card-body">
+            <h3>用好声音：剪辑中容易被忽略的叙事层次</h3>
+            <p>以环境声、配乐与旁白三层结构理解声音剪辑，让短视频的情绪转折更加自然。</p>
+            <div class="card-meta">
+              <span>剪辑夜航 · 11月29日</span>
+              <button class="like-btn" data-likes="305"><span class="ico">♡</span><span class="num">305</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="city">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=640&q=70" alt="城市纪录短片，清晨街道与晨雾中的行人和建筑" loading="lazy" width="640" height="400">
+            <span class="card-tag">城市纪录</span>
+          </div>
+          <div class="card-body">
+            <h3>城市醒来之前：清晨五点的街道影像</h3>
+            <p>用低饱和色调记录清晨街道的人与物，配合环境声设计，呈现城市安静的一面。</p>
+            <div class="card-meta">
+              <span>南山旧影 · 11月28日</span>
+              <button class="like-btn" data-likes="174"><span class="ico">♡</span><span class="num">174</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="life">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=640&q=70" alt="生活影像作品，年轻创作者在户外交流拍摄与创作想法" loading="lazy" width="640" height="400">
+            <span class="card-tag">生活影像</span>
+          </div>
+          <div class="card-body">
+            <h3>创作者的一天：从选题到发布的全过程</h3>
+            <p>跟拍一位短视频创作者的日常，记录选题构思、现场拍摄与后期发布的完整流程。</p>
+            <div class="card-meta">
+              <span>小满同学 · 11月27日</span>
+              <button class="like-btn" data-likes="263"><span class="ico">♡</span><span class="num">263</span></button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p id="noResult" style="display:none;text-align:center;color:var(--muted);padding:2rem 0">没有匹配的作品，试试其他关键词或标签。</p>
+    </div>
+  </section>
+
+  <!-- 社区介绍 -->
+  <section id="about" aria-labelledby="about-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">ABOUT</span>
+        <h2 id="about-title">91油管18 是什么样的影像内容分享社区</h2>
+        <p>我们相信，好的短视频创作既需要表达能力，也需要被理解的环境。91油管18 希望把两者放在同一个地方。</p>
+      </div>
+      <div class="intro-grid">
+        <div class="intro-text">
+          <p>91油管18 面向短视频创作者与影像爱好者，提供作品展示、创作方法论交流与行业动态观察三类内容。平台鼓励原创表达，也重视创作过程中的经验沉淀：一次运镜的调整、一段声音的处理、一个选题的形成，都可以成为社区里被讨论和复用的内容。</p>
+          <p>在内容组织上，91油管18 采用主题标签与创作者主页结合的方式，让作品、方法与人物之间形成互相引用的关系。你可以从一支短片出发，继续了解作者的创作习惯，再回到社区讨论区与其他创作者交流拍摄细节。</p>
+          <ul class="feature-list">
+            <li><span class="fnum">01</span><div><strong>作品展示与讨论</strong><small>影像作品按主题归类，评论区聚焦创作本身，减少无效信息干扰。</small></div></li>
+            <li><span class="fnum">02</span><div><strong>方法沉淀与复用</strong><small>拍摄、剪辑、声音设计等经验以短文与案例的方式沉淀，方便检索。</small></div></li>
+            <li><span class="fnum">03</span><div><strong>创作者彼此连接</strong><small>通过创作者名单与话题互动，让同方向的创作者更容易找到对方。</small></div></li>
+          </ul>
+        </div>
+        <div>
+          <img src="https://images.unsplash.com/photo-1536240478700-b869070f9279?auto=format&fit=crop&w=900&q=70" alt="91油管18 社区影像交流现场，创作者围坐讨论短视频拍摄与剪辑方案" loading="lazy" width="900" height="600">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 行业观察 -->
+  <section id="insight" aria-labelledby="insight-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">INSIGHT</span>
+        <h2 id="insight-title">短视频创作与影像内容观察</h2>
+        <p>围绕短视频创作与社区运营的观察笔记，帮助创作者理解内容之外的长期问题。</p>
+      </div>
+      <div class="article-list">
+        <article class="article">
+          <div class="meta"><span class="cat">行业观察</span><span>2026-12-02</span><span>阅读 4,218</span></div>
+          <h3>短视频内容进入「方法积累」阶段</h3>
+          <p>当设备门槛降低，内容差异更多来自方法积累与表达视角。对创作者而言，建立自己的素材库、练习计划与复盘习惯，比追逐单一爆款更可持续。</p>
+          <a href="#works" class="more">查看相关作品 →</a>
+        </article>
+        <article class="article">
+          <div class="meta"><span class="cat">创作方法</span><span>2026-11-30</span><span>阅读 3,764</span></div>
+          <h3>三分钟短片的节奏从哪里来</h3>
+          <p>节奏不是单纯加快剪辑，而是信息密度与情绪留白的配合。先确定观众需要接收的关键信息，再决定镜头长度与转场方式，往往比堆叠素材更有效。</p>
+          <a href="#works" class="more">查看相关作品 →</a>
+        </article>
+        <article class="article">
+          <div class="meta"><span class="cat">社区运营</span><span>2026-11-27</span><span>阅读 2,905</span></div>
+          <h3>让评论区回到创作讨论本身</h3>
+          <p>91油管18 在评论区采用话题引导与词条整理结合的方式，把重复问题沉淀为可检索的条目，让新加入的创作者更快进入讨论语境。</p>
+          <a href="#faq" class="more">查看常见问题 →</a>
+        </article>
+        <article class="article">
+          <div class="meta"><span class="cat">影像叙事</span><span>2026-11-24</span><span>阅读 3,120</span></div>
+          <h3>环境声在短纪录片中的位置</h3>
+          <p>环境声承担着交代空间与情绪的作用。在剪辑时保留适量底噪，并让人声、音效与配乐分层出现，可以让短片的现场感更完整。</p>
+          <a href="#works" class="more">查看相关作品 →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 创作者 -->
+  <section id="people" aria-labelledby="people-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">CREATORS</span>
+        <h2 id="people-title">在 91油管18 持续创作的影像作者</h2>
+        <p>来自不同创作方向的作者，用自己的方式记录与表达。</p>
+      </div>
+      <div class="people">
+        <div class="person">
+          <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=70" alt="91油管18 创作者林间影像，城市纪录方向短视频作者" loading="lazy" width="200" height="200">
+          <h3>林间影像</h3>
+          <div class="role">城市纪录</div>
+          <p>专注城市空间与夜景影像，偏好固定机位与延时摄影的表达方式。</p>
+        </div>
+        <div class="person">
+          <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&q=70" alt="91油管18 创作者阿慢的镜头，生活影像方向短视频作者" loading="lazy" width="200" height="200">
+          <h3>阿慢的镜头</h3>
+          <div class="role">生活影像</div>
+          <p>记录日常里的安静片段，习惯使用自然光与长镜头保留生活质感。</p>
+        </div>
+        <div class="person">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=70" alt="91油管18 创作者镜先生说，拍摄技巧方向短视频作者" loading="lazy" width="200" height="200">
+          <h3>镜先生说</h3>
+          <div class="role">拍摄技巧</div>
+          <p>把拍摄中的技术问题拆成可练习的小步骤，强调动手与复盘。</p>
+        </div>
+        <div class="person">
+          <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=200&q=70" alt="91油管18 创作者剪辑夜航，剪辑思路方向短视频作者" loading="lazy" width="200" height="200">
+          <h3>剪辑夜航</h3>
+          <div class="role">剪辑思路</div>
+          <p>关注声音与节奏的配合，喜欢用结构化的方式讲清剪辑选择。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section aria-labelledby="cta-title">
+    <div class="wrap">
+      <div class="cta-band">
+        <h2 id="cta-title">投稿你的影像作品，让创作被更多同行看见</h2>
+        <p>91油管18 长期开放作品投稿与创作笔记征集。无论是完整短片，还是一段拍摄经验，都可以成为社区内容的一部分。</p>
+        <div class="cta-actions">
+          <button class="btn btn-primary" id="submitBtn">我要投稿</button>
+          <a href="#works" class="btn btn-line">先看看作品</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="section-head" style="margin-left:auto;margin-right:auto;text-align:center">
+        <span class="eyebrow">FAQ</span>
+        <h2 id="faq-title">关于 91油管18 的常见问题</h2>
+        <p>整理创作者与访客最常询问的问题，帮助你更快了解社区。</p>
+      </div>
+      <div class="faq">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">91油管18 主要提供哪些内容？<span class="sign">+</span></button>
+          <div class="faq-a"><p>平台以短视频创作为核心，包含影像作品展示、拍摄与剪辑方法分享、行业观察文章以及创作者档案。内容围绕影像表达展开，帮助创作者从作品与方法两个层面持续积累。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">如何参与作品投稿？<span class="sign">+</span></button>
+          <div class="faq-a"><p>点击页面中的「我要投稿」按钮，填写作品名称、创作方向与联系方式即可提交。编辑会在核对内容信息后与作者沟通展示安排。投稿内容需要为本人原创作品。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">平台对作品题材有要求吗？<span class="sign">+</span></button>
+          <div class="faq-a"><p>作品需符合公序良俗与相关规范，鼓励真实、具体的创作表达。对于教学与方法类内容，我们更关注其可操作性与可复用性。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">创作者档案如何建立？<span class="sign">+</span></button>
+          <div class="faq-a"><p>在提交作品时可一并提供个人创作方向与简介，编辑会协助整理为创作者档案，并在作品页与「创作者」板块中展示，便于其他创作者了解你的创作习惯。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <h3>91油管18</h3>
+        <p>聚焦短视频创作的影像内容分享社区，连接创作者、作品与创作方法，让影像表达被认真记录。</p>
+      </div>
+      <div>
+        <h3>内容板块</h3>
+        <ul>
+          <li><a href="#works">影像作品</a></li>
+          <li><a href="#insight">行业观察</a></li>
+          <li><a href="#people">创作者</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>创作支持</h3>
+        <ul>
+          <li><a href="#about">社区介绍</a></li>
+          <li><a href="#works">拍摄技巧</a></li>
+          <li><a href="#works">剪辑思路</a></li>
+          <li><a href="#top">投稿入口</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>关注社区</h3>
+        <ul>
+          <li><a href="#top">创作者话题</a></li>
+          <li><a href="#top">更新公告</a></li>
+          <li><a href="#top">联系方式</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 91油管18 · 影像内容分享社区</span>
+      <span>以影像记录创作，以方法延续表达</span>
+    </div>
+  </div>
+</footer>
+
+<button id="toTop" aria-label="回到顶部">↑</button>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-mask" id="submitModal" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="submitTitle">
+    <button class="close" id="closeModal" aria-label="关闭">×</button>
+    <h3 id="submitTitle">投稿你的影像作品</h3>
+    <p>填写基本信息，编辑会在核对后与你联系。</p>
+    <input type="text" placeholder="作品名称" aria-label="作品名称">
+    <textarea rows="3" placeholder="作品简介与创作方向" aria-label="作品简介"></textarea>
+    <button class="btn btn-primary" id="sendSubmit" style="width:100%">提交投稿</button>
+  </div>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "91油管18",
+  "alternateName": "91油管18 影像内容分享平台",
+  "url": "https://www.91youtube18.example",
+  "description": "91油管18 是以短视频创作为核心的影像内容分享社区，汇聚创作者影像作品、拍摄技巧与行业资讯。",
+  "inLanguage": "zh-CN",
+  "publisher": {
+    "@type": "Organization",
+    "name": "91油管18",
+    "description": "短视频创作者社区与影像内容分享平台"
+  },
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://www.91youtube18.example/search?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+
+<script>
+(function(){
+  "use strict";
+
+  /* 移动端导航折叠 */
+  var menuToggle = document.getElementById('menuToggle');
+  var mainNav = document.getElementById('mainNav');
+  menuToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    menuToggle.textContent = open ? '×' : '☰';
+  });
+  mainNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      mainNav.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded','false');
+      menuToggle.textContent = '☰';
+    }
+  });
+
+  /* Toast */
+  var toast = document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* 标签筛选 */
+  var chips = document.querySelectorAll('.chip');
+  var cards = document.querySelectorAll('#workGrid .card');
+  var noResult = document.getElementById('noResult');
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); });
+      chip.classList.add('active');
+      var f = chip.getAttribute('data-filter');
+      var visible = 0;
+      cards.forEach(function(card){
+        var show = (f === 'all' || card.getAttribute('data-cat') === f);
+        card.style.display = show ? '' : 'none';
+        if(show) visible++;
+      });
+      noResult.style.display = visible ? 'none' : 'block';
+    });
+  });
+
+  /* 点赞状态 */
+  var likeBtns = document.querySelectorAll('.like-btn');
+  likeBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var numEl = btn.querySelector('.num');
+      var ico = btn.querySelector('.ico');
+      var base = parseInt(btn.getAttribute('data-likes'), 10);
+      var liked = btn.classList.toggle('liked');
+      if(liked){
+        numEl.textContent = base + 1;
+        ico.textContent = '♥';
+        showToast('已点赞，感谢你的支持');
+      }else{
+        numEl.textContent = base;
+        ico.textContent = '♡';
+        showToast('已取消点赞');
+      }
+    });
+  });
+
+  /* 搜索过滤 */
+  var searchInput = document.getElementById('searchInput');
+  var searchBtn = document.getElementById('searchBtn');
+  function doSearch(){
+    var q = searchInput.value.trim().toLowerCase();
+    if(!q){
+      cards.forEach(function(c){ c.style.display = ''; });
+      noResult.style.display = 'none';
+      return;
+    }
+    var visible = 0;
+    cards.forEach(function(card){
+      var text = card.textContent.toLowerCase();
+      var show = text.indexOf(q) > -1;
+      card.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    noResult.style.display = visible ? 'none' : 'block';
+    showToast(visible ? '找到 ' + visible + ' 条相关作品' : '未找到匹配内容');
+    document.getElementById('works').scrollIntoView({behavior:'smooth'});
+  }
+  searchBtn.addEventListener('click', doSearch);
+  searchInput.addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){ e.preventDefault(); doSearch(); }
+  });
+
+  /* FAQ 折叠 */
+  var faqQs = document.querySelectorAll('.faq-q');
+  faqQs.forEach(function(q){
+    q.addEventListener('click', function(){
+      var item = q.parentElement;
+      var isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(function(i){
+        i.classList.remove('open');
+        i.querySelector('.faq-q').setAttribute('aria-expanded','false');
+      });
+      if(!isOpen){
+        item.classList.add('open');
+        q.setAttribute('aria-expanded','true');
+      }
+    });
+  });
+
+  /* 投稿弹窗 */
+  var submitModal = document.getElementById('submitModal');
+  var submitBtn = document.getElementById('submitBtn');
+  var closeModal = document.getElementById('closeModal');
+  function openModal(){
+    submitModal.classList.add('show');
+    submitModal.setAttribute('aria-hidden','false');
+  }
+  function hideModal(){
+    submitModal.classList.remove('show');
+    submitModal.setAttribute('aria-hidden','true');
+  }
+  submitBtn.addEventListener('click', openModal);
+  closeModal.addEventListener('click', hideModal);
+  submitModal.addEventListener('click', function(e){
+    if(e.target === submitModal) hideModal();
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape') hideModal();
+  });
+  document.getElementById('sendSubmit').addEventListener('click', function(){
+    hideModal();
+    showToast('投稿已提交，编辑会尽快与你联系');
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 420){ toTop.classList.add('show'); }
+    else{ toTop.classList.remove('show'); }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
